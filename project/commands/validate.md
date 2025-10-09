@@ -4,11 +4,16 @@
 
 **Instructions:**
 
-1.  **Retrieve the Completed Task and Code:** Access the pull request containing the implemented code for the task.
+1.  **Retrieve the Completed Feature Code:** Review all files modified/created during feature implementation.
 
 2.  **Automated Checks:**
-    *   **Run Unit Tests:** Execute all unit tests and verify that they all pass. Report any failures.
-    *   **Run Integration Tests:** Execute all integration tests. Report any failures and provide logs if possible.
+    *   **Run Unit Tests (if created):** Execute all unit tests and verify that they pass. Report any failures.
+    *   **Run Integration Tests (if created):** Execute integration tests. Report any failures and provide logs.
+    *   **Development Server Check:** Verify application runs without errors: `npm run dev`
+    *   **Browser Console Check:** Confirm no console errors or warnings appear
+    *   **Build Check:** Verify production build works: `npm run build`
+    
+    **Note:** For 3D/visual features, automated testing is limited. Prioritize human testing for visual validation.
 
 3.  **Code Quality Rubric Assessment:**
     *   **Modularity:**
@@ -17,26 +22,49 @@
         *   **Satisfactory (3):** Code has some modularity, but there are significant areas of tightly coupled code.
         *   **Needs Improvement (2):** Code is largely monolithic with poor separation of concerns.
         *   **Poor (1):** Code is a single, large block with no modularity.
+        
     *   **Testability:**
-        *   **Excellent (5):** Code is easily testable. Dependencies are injected, and functions are pure where possible. Test coverage is comprehensive.
-        *   **Good (4):** Most of the code is testable, with good test coverage.
-        *   **Satisfactory (3):** Some parts of the code are difficult to test. Test coverage is adequate but could be improved.
-        *   **Needs Improvement (2):** Code is difficult to test due to hard-coded dependencies and side effects. Low test coverage.
-        *   **Poor (1):** Code is untestable. No tests are provided.
+        *   **Excellent (5):** Pure functions are unit tested. Dependencies are well-organized. Components are easily testable.
+        *   **Good (4):** Most pure functions are testable. Some manual testing required for visual components.
+        *   **Satisfactory (3):** Some testability, but heavy reliance on manual testing.
+        *   **Needs Improvement (2):** Code is difficult to test due to hard-coded dependencies and side effects.
+        *   **Poor (1):** Code is untestable. No separation between logic and rendering.
+        
+    *   **PAD Adherence:**
+        *   **Excellent (5):** Strictly follows all PAD principles, technology stack, and architecture patterns.
+        *   **Good (4):** Mostly follows PAD with minor deviations documented.
+        *   **Satisfactory (3):** Follows PAD but with some undocumented deviations.
+        *   **Needs Improvement (2):** Multiple violations of PAD principles.
+        *   **Poor (1):** Does not follow PAD at all.
+        
+    *   **Documentation:**
+        *   **Excellent (5):** Comprehensive JSDoc comments, clear variable names, well-documented complex logic.
+        *   **Good (4):** Good documentation for most functions, some missing comments.
+        *   **Satisfactory (3):** Basic documentation, self-documenting code.
+        *   **Needs Improvement (2):** Minimal documentation, unclear naming.
+        *   **Poor (1):** No documentation, cryptic code.
 
 4.  **Generate Human Testing Script:**
-    *   Based on the `task.md`'s acceptance criteria and user stories from the `PRD.md`, generate a step-by-step testing script for a human tester.
-    *   **Example Script:**
-        *   **Test Case:** Verify user can successfully log in.
-        *   **Prerequisites:** A valid user account exists.
-        *   **Steps:**
-            1.  Navigate to the login page.
-            2.  Enter the correct username and password.
-            3.  Click the "Login" button.
-        *   **Expected Result:** The user is redirected to their dashboard.
+    *   Based on the `PRD.md` and all task acceptance criteria, generate a comprehensive step-by-step testing script
+    *   Include test cases for:
+        *   Initial rendering and visibility
+        *   User interactions (keyboard, mouse, UI controls)
+        *   Performance (FPS, responsiveness)
+        *   Edge cases and boundaries
+        *   Visual quality and aesthetics
+    *   Use checklist format for easy manual testing
+    *   Include space for tester notes and pass/fail marking
 
 5.  **Compile Evaluation Report:**
-    *   Summarize the results of the automated tests.
-    *   Provide the scores from the code quality rubric.
-    *   Include the generated human testing script.
-    *   Present this report to the human developer for final review and approval.
+    *   Summarize automated test results (or note if tests weren't created)
+    *   Provide scores from code quality rubric with justifications
+    *   List files created/modified
+    *   Note any deviations from original task plan
+    *   Include human testing script
+    *   Highlight any known issues or technical debt
+    *   Present report for human review and approval
+
+6.  **Iterative Improvement:**
+    *   Based on human testing feedback, iterate on implementation
+    *   Document what changed and why
+    *   Re-run validation after significant changes

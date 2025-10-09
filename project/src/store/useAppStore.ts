@@ -1,0 +1,113 @@
+/**
+ * Global application state management using Zustand
+ * Manages simulation controls, UI settings, and camera state
+ */
+
+import { create } from 'zustand';
+import { devtools } from 'zustand/middleware';
+import type { AppState, CameraState } from '../types';
+
+/**
+ * Extended store interface with action methods
+ */
+interface AppStore extends AppState {
+  // Selection actions
+  setSelectedBody: (id: string | null) => void;
+  
+  // Simulation control actions
+  togglePause: () => void;
+  setPaused: (isPaused: boolean) => void;
+  setTimeScale: (scale: number) => void;
+  
+  // View toggle actions
+  toggleShowOrbits: () => void;
+  setShowOrbits: (show: boolean) => void;
+  toggleShowLabels: () => void;
+  setShowLabels: (show: boolean) => void;
+  
+  // Camera actions
+  setCameraState: (state: Partial<CameraState>) => void;
+  resetCamera: () => void;
+}
+
+/**
+ * Initial application state
+ */
+const initialState: AppState = {
+  selectedBody: null,
+  isPaused: false,
+  timeScale: 365, // 1 Earth year per real second (for visibility)
+  showOrbits: true,
+  showLabels: true,
+  cameraState: {
+    position: [100, 50, 100], // Start with a good overview angle
+    target: [0, 0, 0], // Look at the Sun
+    fov: 50,
+  },
+};
+
+/**
+ * Main application store
+ */
+export const useAppStore = create<AppStore>()(
+  devtools(
+    (set) => ({
+      ...initialState,
+      
+      // Selection
+      setSelectedBody: (id) => set({ selectedBody: id }),
+      
+      // Simulation controls
+      togglePause: () => set((state) => ({ isPaused: !state.isPaused })),
+      setPaused: (isPaused) => set({ isPaused }),
+      setTimeScale: (scale) => 
+        set({ timeScale: Math.max(0.1, Math.min(1000, scale)) }),
+      
+      // View toggles
+      toggleShowOrbits: () => set((state) => ({ showOrbits: !state.showOrbits })),
+      setShowOrbits: (show) => set({ showOrbits: show }),
+      toggleShowLabels: () => set((state) => ({ showLabels: !state.showLabels })),
+      setShowLabels: (show) => set({ showLabels: show }),
+      
+      // Camera
+      setCameraState: (newState) => 
+        set((state) => ({
+          cameraState: { ...state.cameraState, ...newState },
+        })),
+      resetCamera: () => set({ cameraState: initialState.cameraState }),
+    }),
+    { name: 'SolarSystemStore' }
+  )
+);
+
+// === Selector Hooks for Optimized Subscriptions ===
+
+/**
+ * Get the currently selected celestial body ID
+ */
+export const useSelectedBody = () => useAppStore((state) => state.selectedBody);
+
+/**
+ * Get whether the simulation is paused
+ */
+export const useIsPaused = () => useAppStore((state) => state.isPaused);
+
+/**
+ * Get the current time scale multiplier
+ */
+export const useTimeScale = () => useAppStore((state) => state.timeScale);
+
+/**
+ * Get whether orbit paths are visible
+ */
+export const useShowOrbits = () => useAppStore((state) => state.showOrbits);
+
+/**
+ * Get whether labels are visible
+ */
+export const useShowLabels = () => useAppStore((state) => state.showLabels);
+
+/**
+ * Get the current camera state
+ */
+export const useCameraState = () => useAppStore((state) => state.cameraState);

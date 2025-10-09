@@ -1,0 +1,96 @@
+/**
+ * Core type definitions for the 3D Solar System Explorer
+ * These types define the data structures for celestial bodies and application state
+ */
+
+// === Celestial Body Types ===
+
+/**
+ * Base interface for all celestial bodies (stars, planets, moons, etc.)
+ */
+export interface CelestialBody {
+  id: string;
+  name: string;
+  type: 'star' | 'planet' | 'dwarf-planet' | 'moon' | 'asteroid';
+  radius: number; // in kilometers (will be scaled for rendering)
+  mass: number; // in kilograms
+  color: string; // hex color code
+  textureUrl?: string; // optional texture map
+}
+
+/**
+ * Orbital properties for bodies that orbit around another body
+ */
+export interface OrbitalBody extends CelestialBody {
+  semiMajorAxis: number; // in AU (astronomical units)
+  eccentricity: number; // 0 = circular, 0-1 = elliptical
+  orbitalPeriod: number; // in Earth days
+  inclination: number; // in degrees
+  longitudeOfAscendingNode: number; // in degrees
+  argumentOfPeriapsis: number; // in degrees
+  meanAnomalyAtEpoch: number; // in degrees at J2000 epoch
+}
+
+/**
+ * Star (non-orbiting central body)
+ */
+export interface Star extends CelestialBody {
+  type: 'star';
+  luminosity: number; // relative to Sun (Sun = 1.0)
+}
+
+/**
+ * Planet with orbital properties
+ */
+export interface Planet extends OrbitalBody {
+  type: 'planet' | 'dwarf-planet';
+  rotationPeriod: number; // in Earth days
+  axialTilt: number; // in degrees
+}
+
+// === Orbital Calculation Types ===
+
+/**
+ * Parameters needed for orbital position calculations
+ */
+export interface OrbitalParams {
+  semiMajorAxis: number;
+  eccentricity: number;
+  orbitalPeriod: number;
+  inclination: number;
+  longitudeOfAscendingNode: number;
+  argumentOfPeriapsis: number;
+  meanAnomalyAtEpoch: number;
+}
+
+/**
+ * 3D position vector (compatible with Three.js Vector3)
+ */
+export interface Vector3 {
+  x: number;
+  y: number;
+  z: number;
+}
+
+// === Application State Types ===
+
+/**
+ * Camera state for 3D scene
+ */
+export interface CameraState {
+  position: [number, number, number];
+  target: [number, number, number];
+  fov: number;
+}
+
+/**
+ * Global application state
+ */
+export interface AppState {
+  selectedBody: string | null;
+  isPaused: boolean;
+  timeScale: number; // simulation speed multiplier
+  showOrbits: boolean;
+  showLabels: boolean;
+  cameraState: CameraState;
+}
