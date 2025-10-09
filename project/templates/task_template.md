@@ -37,12 +37,14 @@ A clear and concise description of what needs to be done in this task. This shou
 
 **7. Test Plan**
 
-*   **7.1. Unit Tests:**
+*   **7.1. Unit Tests (for pure functions, utilities, state):**
     *   Test case 1: Describe the specific behavior to be tested.
     *   Test case 2: Describe another specific behavior to be tested.
-*   **7.2. Isolated Tests (if applicable):**
-    *   Provide data file: `test-data/user-profiles.json`
-    *   Test scenario: Describe the test scenario using the provided data.
+    *   Test case 3: Edge cases and boundary conditions.
+*   **7.2. Visual/Manual Tests (for 3D components, UI interactions):**
+    *   Visual check 1: What should be visible/working
+    *   Visual check 2: Expected behavior on user interaction
+    *   Visual check 3: Performance expectations (FPS, smoothness)
 *   **7.3. Integration Tests (if applicable):**
-    *   Test the interaction with [Live Data Source, e.g., external API].
+    *   Test the interaction with [Other Component/System].
     *   Expected outcome: Describe the expected result of the integration test.

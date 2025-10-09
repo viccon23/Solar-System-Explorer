@@ -31,6 +31,11 @@
 
 *   **(Optional) 5.1. Mockups/Wireframes:** Link to Figma, Sketch, or other design files.
 *   **5.2. User Flow:** Describe the user's journey through the feature.
+*   **(Optional for 3D/Visual Projects) 5.3. Visual Design Notes:**
+    *   Color schemes, materials, lighting requirements
+    *   Animation style and timing expectations
+    *   Reference images or inspirations
+    *   Scaling and proportion guidelines
 
 **6. Metrics of Success**
 
