@@ -21,7 +21,50 @@ export const SCALE_DISTANCE_FACTOR = 1.5;
  * Scaling factor for celestial body radii
  * Exaggerates planet sizes for visibility (true scale would make them invisible)
  */
-export const SCALE_SIZE_FACTOR = 0.0001;
+export const SCALE_SIZE_FACTOR = 0.00014;
+
+/**
+ * Scaling factor for gas giant radii (Jupiter, Saturn, Uranus, Neptune)
+ * Slightly smaller than terrestrial planets to prevent moons from overlapping with planet surface
+ * 30% smaller than SCALE_SIZE_FACTOR to create clearance for close-orbiting moons
+ */
+export const GAS_GIANT_SIZE_SCALE = 0.00007;
+
+/**
+ * Scaling factor for moon orbital distances
+ * Moons orbit much closer to planets (measured in km, not AU)
+ * This scale makes moon orbits visible around their parent planets
+ * Formula: sceneUnits = kilometers * MOON_DISTANCE_SCALE
+ * Increased from 0.00003 to provide clearance from gas giant surfaces
+ */
+export const MOON_DISTANCE_SCALE = 0.000027;
+
+/**
+ * Scaling factor for moon sizes
+ * Makes moons visible but smaller than planets
+ * Slightly smaller than SCALE_SIZE_FACTOR to maintain size hierarchy
+ */
+export const MOON_SIZE_SCALE = 0.00008;
+
+/**
+ * Scaling factor for planetary ring systems
+ * Rings are sized relative to planet radii
+ * Formula: sceneUnits = kilometers * RING_SCALE
+ */
+export const RING_SCALE = 0.0001;
+
+/**
+ * Camera bounds for viewing the entire solar system
+ * These values define how far the camera can zoom out
+ */
+export const CAMERA_BOUNDS = {
+  /** Minimum zoom distance (closest to Sun) */
+  minDistance: 10,
+  /** Maximum zoom distance (viewing outer planets) */
+  maxDistance: 3000, // Expanded to allow travel to Neptune (at ~2,255 scene units)
+  /** Maximum polar angle (prevents camera from going below scene) */
+  maxPolarAngle: Math.PI / 2,
+};
 
 // === Time Simulation Constants ===
 

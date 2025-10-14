@@ -11,6 +11,8 @@ import {
   calculateOrbitalRadius,
   calculateOrbitalPosition,
   generateOrbitPath,
+  calculateMoonPosition,
+  generateMoonOrbitPath,
 } from './orbitalMechanics';
 import { DEG_TO_RAD } from './constants';
 import type { OrbitalParams } from '../types';
@@ -325,5 +327,206 @@ describe('generateOrbitPath', () => {
     // Max should be within ~3% of min (2 * e = 0.0334 = 3.34%)
     const variation = (maxDist - minDist) / avgDist;
     expect(variation).toBeLessThan(0.05); // Allow 5% variation for low eccentricity
+  });
+});
+
+describe('calculateMoonPosition', () => {
+  // Luna (Earth's Moon) parameters for testing
+  const lunaParams: OrbitalParams = {
+    semiMajorAxis: 384_400, // km from Earth (for moons, this is in km not AU!)
+    eccentricity: 0.0549,
+    orbitalPeriod: 27.32, // Earth days
+    inclination: 5.14, // degrees
+    longitudeOfAscendingNode: 125.08,
+    argumentOfPeriapsis: 318.15,
+    meanAnomalyAtEpoch: 135.27,
+  };
+
+  // Earth's position (example)
+  const earthPosition = { x: 100, y: 50, z: 0 };
+
+  it('should calculate moon position relative to parent planet', () => {
+    const moonPos = calculateMoonPosition(lunaParams, earthPosition, 0);
+    
+    expect(moonPos.x).toBeDefined();
+    expect(moonPos.y).toBeDefined();
+    expect(moonPos.z).toBeDefined();
+    expect(isFinite(moonPos.x)).toBe(true);
+    expect(isFinite(moonPos.y)).toBe(true);
+    expect(isFinite(moonPos.z)).toBe(true);
+  });
+
+  it('should position moon near parent planet', () => {
+    const moonPos = calculateMoonPosition(lunaParams, earthPosition, 0);
+    
+    // Moon should be close to Earth (within reasonable distance)
+    const distance = Math.sqrt(
+      Math.pow(moonPos.x - earthPosition.x, 2) +
+      Math.pow(moonPos.y - earthPosition.y, 2) +
+      Math.pow(moonPos.z - earthPosition.z, 2)
+    );
+    
+    // With MOON_DISTANCE_SCALE = 0.0001, Luna's orbit (384,400 km) 
+    // should be ~38.4 scene units from Earth
+    expect(distance).toBeGreaterThan(0);
+    expect(distance).toBeLessThan(100); // Should be reasonably close to parent
+  });
+
+  it('should orbit around parent planet position', () => {
+    const pos1 = calculateMoonPosition(lunaParams, earthPosition, 0);
+    const pos2 = calculateMoonPosition(lunaParams, earthPosition, lunaParams.orbitalPeriod / 4);
+    const pos3 = calculateMoonPosition(lunaParams, earthPosition, lunaParams.orbitalPeriod / 2);
+    
+    // All positions should be roughly same distance from Earth
+    const dist1 = Math.sqrt(
+      Math.pow(pos1.x - earthPosition.x, 2) +
+      Math.pow(pos1.y - earthPosition.y, 2) +
+      Math.pow(pos1.z - earthPosition.z, 2)
+    );
+    const dist2 = Math.sqrt(
+      Math.pow(pos2.x - earthPosition.x, 2) +
+      Math.pow(pos2.y - earthPosition.y, 2) +
+      Math.pow(pos2.z - earthPosition.z, 2)
+    );
+    const dist3 = Math.sqrt(
+      Math.pow(pos3.x - earthPosition.x, 2) +
+      Math.pow(pos3.y - earthPosition.y, 2) +
+      Math.pow(pos3.z - earthPosition.z, 2)
+    );
+    
+    // Distances should be similar (allowing for eccentricity)
+    const avgDist = (dist1 + dist2 + dist3) / 3;
+    expect(Math.abs(dist1 - avgDist) / avgDist).toBeLessThan(0.2); // Within 20%
+    expect(Math.abs(dist2 - avgDist) / avgDist).toBeLessThan(0.2);
+    expect(Math.abs(dist3 - avgDist) / avgDist).toBeLessThan(0.2);
+  });
+
+  it('should follow parent planet when parent moves', () => {
+    const time = 10; // 10 days
+    
+    const earth1 = { x: 100, y: 50, z: 0 };
+    const earth2 = { x: 200, y: 100, z: 10 };
+    
+    const moon1 = calculateMoonPosition(lunaParams, earth1, time);
+    const moon2 = calculateMoonPosition(lunaParams, earth2, time);
+    
+    // Moon's offset from Earth should be the same at the same time
+    const offset1 = { 
+      x: moon1.x - earth1.x, 
+      y: moon1.y - earth1.y, 
+      z: moon1.z - earth1.z 
+    };
+    const offset2 = { 
+      x: moon2.x - earth2.x, 
+      y: moon2.y - earth2.y, 
+      z: moon2.z - earth2.z 
+    };
+    
+    expect(offset2.x).toBeCloseTo(offset1.x, 5);
+    expect(offset2.y).toBeCloseTo(offset1.y, 5);
+    expect(offset2.z).toBeCloseTo(offset1.z, 5);
+  });
+
+  it('should return to similar position after one full orbit', () => {
+    const pos1 = calculateMoonPosition(lunaParams, earthPosition, 0);
+    const pos2 = calculateMoonPosition(lunaParams, earthPosition, lunaParams.orbitalPeriod);
+    
+    expect(pos2.x).toBeCloseTo(pos1.x, 1);
+    expect(pos2.y).toBeCloseTo(pos1.y, 1);
+    expect(pos2.z).toBeCloseTo(pos1.z, 1);
+  });
+
+  it('should handle retrograde orbit (inclination > 90°)', () => {
+    // Triton has retrograde orbit (inclination ~157°)
+    const tritonParams: OrbitalParams = {
+      semiMajorAxis: 354_759, // km from Neptune
+      eccentricity: 0.000016,
+      orbitalPeriod: 5.877,
+      inclination: 156.83, // Retrograde!
+      longitudeOfAscendingNode: 0,
+      argumentOfPeriapsis: 0,
+      meanAnomalyAtEpoch: 0,
+    };
+    
+    const neptunePos = { x: 300, y: 0, z: 0 };
+    const tritonPos = calculateMoonPosition(tritonParams, neptunePos, 0);
+    
+    expect(isFinite(tritonPos.x)).toBe(true);
+    expect(isFinite(tritonPos.y)).toBe(true);
+    expect(isFinite(tritonPos.z)).toBe(true);
+  });
+});
+
+describe('generateMoonOrbitPath', () => {
+  const lunaParams: OrbitalParams = {
+    semiMajorAxis: 384_400, // km from Earth
+    eccentricity: 0.0549,
+    orbitalPeriod: 27.32,
+    inclination: 5.14,
+    longitudeOfAscendingNode: 125.08,
+    argumentOfPeriapsis: 318.15,
+    meanAnomalyAtEpoch: 135.27,
+  };
+
+  const earthPosition = { x: 100, y: 50, z: 0 };
+
+  it('should generate requested number of points plus one', () => {
+    const numPoints = 32;
+    const path = generateMoonOrbitPath(lunaParams, earthPosition, numPoints);
+    expect(path.length).toBe(numPoints + 1);
+  });
+
+  it('should close the orbit path', () => {
+    const path = generateMoonOrbitPath(lunaParams, earthPosition, 32);
+    const firstPoint = path[0];
+    const lastPoint = path[path.length - 1];
+    
+    expect(lastPoint[0]).toBeCloseTo(firstPoint[0], 5);
+    expect(lastPoint[1]).toBeCloseTo(firstPoint[1], 5);
+    expect(lastPoint[2]).toBeCloseTo(firstPoint[2], 5);
+  });
+
+  it('should generate valid coordinates', () => {
+    const path = generateMoonOrbitPath(lunaParams, earthPosition, 16);
+    path.forEach(([x, y, z]) => {
+      expect(isFinite(x)).toBe(true);
+      expect(isFinite(y)).toBe(true);
+      expect(isFinite(z)).toBe(true);
+    });
+  });
+
+  it('should orbit around parent planet', () => {
+    const path = generateMoonOrbitPath(lunaParams, earthPosition, 64);
+    
+    // Calculate center of orbit (should be near Earth's position)
+    const avgX = path.reduce((sum, [x]) => sum + x, 0) / path.length;
+    const avgY = path.reduce((sum, [, y]) => sum + y, 0) / path.length;
+    const avgZ = path.reduce((sum, [, , z]) => sum + z, 0) / path.length;
+    
+    // Center should be reasonably close to Earth's position
+    // (allowing for eccentricity, inclination, and sampling artifacts)
+    expect(Math.abs(avgX - earthPosition.x)).toBeLessThan(5);
+    expect(Math.abs(avgY - earthPosition.y)).toBeLessThan(5);
+    expect(Math.abs(avgZ - earthPosition.z)).toBeLessThan(5);
+  });
+
+  it('should scale smaller than planet orbits', () => {
+    const path = generateMoonOrbitPath(lunaParams, earthPosition, 32);
+    
+    // Calculate max distance from Earth
+    const distances = path.map(([x, y, z]) => 
+      Math.sqrt(
+        Math.pow(x - earthPosition.x, 2) +
+        Math.pow(y - earthPosition.y, 2) +
+        Math.pow(z - earthPosition.z, 2)
+      )
+    );
+    
+    const maxDist = Math.max(...distances);
+    
+    // Moon orbit should be visible but much smaller than planet orbits
+    // With MOON_DISTANCE_SCALE = 0.0001, Luna's 384,400 km → ~38.4 units
+    expect(maxDist).toBeGreaterThan(20); // Should be visible
+    expect(maxDist).toBeLessThan(100); // Should be smaller than planet orbits
   });
 });

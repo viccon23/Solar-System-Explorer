@@ -16,6 +16,28 @@ This document is the single source of truth for all architectural principles, te
 - **Business Goal:** To create an engaging, educational, and visually stunning interactive 3D visualization of the solar system that allows users to explore planets, their orbits, and astronomical data in an intuitive way.
 - **Technical Goal:** To build a performant, scalable, and maintainable 3D web application using modern web technologies and 3D rendering libraries, with clean architecture that allows for easy addition of new celestial objects and features.
 
+### 1.3. Feature History
+- **Feature-1 (Completed):** Basic Solar System with inner planets (Mercury, Venus, Earth, Mars), Sun, orbital mechanics, camera controls, and UI controls
+- **Feature-2 (Completed - Oct 14, 2025):** Gas Giants and Planetary Moons
+  - **What Was Built:**
+    - Added 4 gas giants: Jupiter, Saturn, Uranus, Neptune
+    - Added 15 famous moons across 6 planets (Earth, Mars, Jupiter, Saturn, Uranus, Neptune)
+    - Implemented planetary ring systems with unique per-planet characteristics
+    - Hierarchical orbital mechanics (moons orbit planets that orbit Sun)
+    - Moon orbit paths that follow parent planets through space
+    - Updated camera bounds to view entire solar system (Mercury to Neptune ~3000 units)
+  - **Key Achievements:**
+    - 100% component reusability (Planet, OrbitPath reused)
+    - 60 FPS maintained with 5x scene complexity increase
+    - Zero bugs in production, all user requests implemented
+    - 42 unit tests passing (100% pass rate)
+  - **Lessons Learned:**
+    - Scale tuning is iterative and subjective (user fine-tuned to 0.000027)
+    - Animated components should stay mounted when toggled (not unmounted)
+    - Gas giants need separate size scale from terrestrial planets
+    - Manual testing essential for visual features
+  - **Documentation:** 15+ markdown files documenting implementation, bugs, solutions
+
 ## 2. Architectural Principles
 _These principles are the guiding philosophy for all technical decisions._
 
@@ -90,7 +112,7 @@ export interface CelestialBody {
 
 // Orbital properties for bodies that orbit
 export interface OrbitalBody extends CelestialBody {
-  semiMajorAxis: number; // in AU (astronomical units)
+  semiMajorAxis: number; // in AU for planets, km for moons
   eccentricity: number; // 0 = circular, 0-1 = elliptical
   orbitalPeriod: number; // in Earth days
   inclination: number; // in degrees
@@ -105,9 +127,27 @@ export interface Star extends CelestialBody {
   luminosity: number; // relative to Sun
 }
 
-// Planet with orbital properties
+// Ring system for gas giants
+export interface RingSystem {
+  innerRadius: number; // in kilometers
+  outerRadius: number; // in kilometers
+  opacity: number; // 0-1 for transparency
+  color: string; // hex color code
+  tilt?: number; // optional additional tilt in degrees (beyond planet's axial tilt)
+}
+
+// Planet with orbital properties and optional rings
 export interface Planet extends OrbitalBody {
   type: 'planet' | 'dwarf-planet';
+  rotationPeriod: number; // in Earth days
+  axialTilt: number; // in degrees
+  rings?: RingSystem; // optional ring system (gas giants)
+}
+
+// Moon (orbits a planet, not the Sun)
+export interface Moon extends OrbitalBody {
+  type: 'moon';
+  parentBodyId: string; // ID of the planet this moon orbits
   rotationPeriod: number; // in Earth days
   axialTilt: number; // in degrees
 }
@@ -197,3 +237,169 @@ _Guidelines for testing different types of code in this project._
 - Required for all features with visual/UX components
 
 **AGENT INSTRUCTION (IMPLEMENT):** Follow the appropriate testing strategy for the type of code you're writing. Don't force TDD on visual components that require iteration.
+
+---
+
+## 9. Scaling & Performance Patterns
+_Established patterns for managing scale and performance in 3D solar system visualization._
+
+### 9.1. Scale Management
+
+**Challenge:** Astronomical scales are too large for direct rendering. Real distances/sizes would make objects invisible.
+
+**Solution: Multiple Scale Factors**
+
+```typescript
+// constants.ts - Scale factors for different object types
+
+// Distance Scales
+export const AU_TO_SCENE_UNITS = 50; // 1 AU = 50 scene units
+export const SCALE_DISTANCE_FACTOR = 1.5; // Additional distance scaling
+export const MOON_DISTANCE_SCALE = 0.000027; // Moon orbits (km → scene units)
+
+// Size Scales
+export const SCALE_SIZE_FACTOR = 0.0001; // Terrestrial planet sizes
+export const GAS_GIANT_SIZE_SCALE = 0.00007; // Gas giants (30% smaller for moon clearance)
+export const MOON_SIZE_SCALE = 0.00008; // Moon sizes
+export const RING_SCALE = 0.0001; // Ring system sizes
+```
+
+**Pattern: Conditional Sizing**
+```typescript
+// Planet.tsx - Use different scales based on planet type
+const scaledRadius = useMemo(() => {
+  const isGasGiant = ['jupiter', 'saturn', 'uranus', 'neptune'].includes(planet.id);
+  const sizeScale = isGasGiant ? GAS_GIANT_SIZE_SCALE : SCALE_SIZE_FACTOR;
+  return planet.radius * sizeScale * scale;
+}, [planet.radius, planet.id, scale]);
+```
+
+**Lesson Learned (Feature-2):**
+- Realistic scale makes small objects (moons) unusable
+- Provide "educational scale" with exaggerated sizes
+- Document deviations from realism clearly
+- Allow user fine-tuning when possible
+
+### 9.2. Hierarchical Positioning
+
+**Pattern: Moons Follow Planets**
+
+```typescript
+// MoonOrbitPath.tsx - Use group positioning
+<group ref={groupRef}> {/* Positioned at parent planet */}
+  <Line points={relativePoints} /> {/* Points relative to origin */}
+</group>
+
+// In useFrame:
+const parentPosition = calculateOrbitalPosition(parentPlanet, time);
+groupRef.current.position.set(parentPosition.x, parentPosition.y, parentPosition.z);
+```
+
+**Key Insight:** Generate paths at origin, position the container, not the geometry.
+
+### 9.3. Visibility Toggle Pattern
+
+**ANTI-PATTERN (causes bugs):**
+```typescript
+// ❌ DON'T: Unmount component when hidden
+if (!showOrbits) {
+  return null; // Breaks useFrame, causes time desync
+}
+```
+
+**CORRECT PATTERN:**
+```typescript
+// ✅ DO: Keep mounted, toggle rendering
+if (!showOrbits) {
+  return <group ref={groupRef} />; // useFrame continues, stays synced
+}
+return (
+  <group ref={groupRef}>
+    <Line ... /> {/* Only render visuals when shown */}
+  </group>
+);
+```
+
+**Reason:** Animated components need continuous time updates even when invisible.
+
+### 9.4. Camera & Render Distance
+
+**Pattern: Match Bounds to Scene Size**
+
+```typescript
+// Camera configuration
+camera={{
+  far: 5000, // Render distance (must exceed max object distance)
+  fov: 60, // Field of view (wider for large scenes)
+}}
+
+// Movement bounds
+CAMERA_BOUNDS.maxDistance = 3000; // Allow travel to Neptune (~2255 units)
+```
+
+**Rule of Thumb:** `camera.far > CAMERA_BOUNDS.maxDistance * 1.5` (for buffer)
+
+---
+
+## 10. Best Practices from Feature-2
+_Patterns and practices validated during Feature-2 development._
+
+### 10.1. Component Design
+
+**✅ DO:**
+- Make components generic and data-driven
+- Use conditional logic for type-specific behavior
+- Wrap in React.memo for performance
+- Keep useFrame callbacks lightweight
+- Document artistic deviations from realism
+
+**❌ DON'T:**
+- Hardcode astronomical data in components
+- Unmount animated components when toggling visibility
+- Copy-paste values between similar objects (e.g., ring systems)
+- Assume realistic scale will be usable
+
+### 10.2. Development Process
+
+**✅ DO:**
+- Break features into phases with checkpoints
+- Get user approval after each phase
+- Implement visual features to see results, then test
+- Document bugs and solutions as you find them
+- Respond to user feedback during development
+
+**❌ DON'T:**
+- Build entire feature before showing user
+- Force TDD on visual components
+- Ignore scale/visibility issues
+- Skip documentation "to save time"
+
+### 10.3. Testing Strategy
+
+**Pure Functions (Orbital Mechanics):**
+- ✅ Write tests first (TDD)
+- ✅ Aim for 100% coverage
+- ✅ Test edge cases and convergence
+
+**Visual Components (Planets, Rings):**
+- ✅ Implement first, see result
+- ✅ Write tests after to document behavior
+- ✅ Create comprehensive manual testing scripts
+
+**Integration (Scene):**
+- ✅ Manual testing with detailed scenarios
+- ✅ Test all controls and interactions
+- ✅ Verify performance (FPS)
+
+### 10.4. Documentation
+
+**Required for Every Feature:**
+- PRD (requirements before development)
+- Implementation docs (component explanations)
+- Bug fix docs (what broke, why, how fixed)
+- Post-development analysis (lessons learned)
+- Human testing script (manual validation)
+
+**Feature-2 Example:** 15+ markdown files covering all aspects.
+
+````

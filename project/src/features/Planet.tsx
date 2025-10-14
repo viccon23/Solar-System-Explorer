@@ -6,9 +6,10 @@
 import React, { useState, useMemo } from 'react';
 import { Html } from '@react-three/drei';
 import type { Planet as PlanetType } from '../types';
-import { SCALE_SIZE_FACTOR } from '../utils/constants';
+import { SCALE_SIZE_FACTOR, GAS_GIANT_SIZE_SCALE } from '../utils/constants';
 import { useOrbit } from '../hooks/useOrbit';
 import { useAppStore, useIsPaused, useTimeScale, useShowLabels } from '../store/useAppStore';
+import { PlanetaryRings } from './PlanetaryRings';
 
 interface PlanetProps {
   planet: PlanetType;
@@ -24,10 +25,13 @@ export const Planet: React.FC<PlanetProps> = React.memo(({ planet, scale = 1 }) 
   const showLabels = useShowLabels();
   const setSelectedBody = useAppStore((state) => state.setSelectedBody);
   
-  // Calculate scaled radius
+  // Calculate scaled radius (use smaller scale for gas giants)
   const scaledRadius = useMemo(() => {
-    return planet.radius * SCALE_SIZE_FACTOR * scale;
-  }, [planet.radius, scale]);
+    // Gas giants use a smaller scale to prevent moons from overlapping with planet surface
+    const isGasGiant = ['jupiter', 'saturn', 'uranus', 'neptune'].includes(planet.id);
+    const sizeScale = isGasGiant ? GAS_GIANT_SIZE_SCALE : SCALE_SIZE_FACTOR;
+    return planet.radius * sizeScale * scale;
+  }, [planet.radius, planet.id, scale]);
   
   // Use orbit hook for position updates
   const meshRef = useOrbit({ planet, isPaused, timeScale });
@@ -51,6 +55,14 @@ export const Planet: React.FC<PlanetProps> = React.memo(({ planet, scale = 1 }) 
           emissive={hovered ? planet.color : '#000000'}
           emissiveIntensity={hovered ? 0.3 : 0}
         />
+        
+        {/* Rings (if planet has them - gas giants) */}
+        {planet.rings && (
+          <PlanetaryRings 
+            ringSystem={planet.rings} 
+            planetAxialTilt={planet.axialTilt} 
+          />
+        )}
       </mesh>
       
       {/* Label on hover */}

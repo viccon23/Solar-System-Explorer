@@ -9,6 +9,7 @@ import {
   CALCULATION_TOLERANCE,
   MAX_ITERATIONS,
   DEG_TO_RAD,
+  MOON_DISTANCE_SCALE,
 } from './constants';
 import type { OrbitalParams, Vector3 } from '../types';
 
@@ -195,6 +196,116 @@ export function generateOrbitPath(
   for (let i = 0; i < numPoints; i++) {
     const time = (i / numPoints) * orbitalPeriod;
     const pos = calculateOrbitalPosition(params, time);
+    points.push([pos.x, pos.y, pos.z]);
+  }
+  
+  // Close the loop
+  if (numPoints > 0) {
+    const firstPoint = points[0];
+    points.push([firstPoint[0], firstPoint[1], firstPoint[2]]);
+  }
+  
+  return points;
+}
+
+// === Moon Orbital Mechanics ===
+
+/**
+ * Calculate 3D position of a moon orbiting a planet
+ * Moons use a hierarchical orbit system: moon position = planet position + moon's relative orbit
+ * 
+ * Key differences from planet orbits:
+ * - Moon's semiMajorAxis is in KILOMETERS (not AU) - passed as semiMajorAxis in params
+ * - Position is calculated relative to parent planet, then added to planet's position
+ * - Uses a separate scaling factor (MOON_DISTANCE_SCALE) for visibility
+ * 
+ * @param moonParams - Moon's orbital parameters (semiMajorAxis should be in kilometers)
+ * @param parentPosition - Parent planet's current position in scene coordinates
+ * @param time - Current simulation time in Earth days
+ * @returns 3D position vector in scene coordinates (absolute position)
+ */
+export function calculateMoonPosition(
+  moonParams: OrbitalParams,
+  parentPosition: Vector3,
+  time: number
+): Vector3 {
+  const {
+    semiMajorAxis, // This is in KILOMETERS for moons (not AU like planets)
+    eccentricity,
+    orbitalPeriod,
+    inclination,
+    longitudeOfAscendingNode,
+    argumentOfPeriapsis,
+    meanAnomalyAtEpoch,
+  } = moonParams;
+  
+  // Step 1: Calculate mean anomaly
+  const M = calculateMeanAnomaly(time, orbitalPeriod, meanAnomalyAtEpoch);
+  
+  // Step 2: Solve for eccentric anomaly
+  const E = calculateEccentricAnomaly(M, eccentricity);
+  
+  // Step 3: Calculate true anomaly
+  const ν = calculateTrueAnomaly(E, eccentricity);
+  
+  // Step 4: Calculate radius in kilometers
+  const r_km = semiMajorAxis * (1 - eccentricity * Math.cos(E));
+  
+  // Step 5: Convert to scene units using moon-specific scale
+  const r = r_km * MOON_DISTANCE_SCALE;
+  
+  // Step 6: Position in orbital plane (relative to parent)
+  const x_orbital = r * Math.cos(ν);
+  const y_orbital = r * Math.sin(ν);
+  
+  // Step 7: Apply 3D rotations for orbital elements
+  const i = inclination * DEG_TO_RAD;
+  const Ω = longitudeOfAscendingNode * DEG_TO_RAD;
+  const ω = argumentOfPeriapsis * DEG_TO_RAD;
+  
+  const cosΩ = Math.cos(Ω);
+  const sinΩ = Math.sin(Ω);
+  const cosi = Math.cos(i);
+  const sini = Math.sin(i);
+  const cosω = Math.cos(ω);
+  const sinω = Math.sin(ω);
+  
+  const x_relative = (cosΩ * cosω - sinΩ * sinω * cosi) * x_orbital +
+                     (-cosΩ * sinω - sinΩ * cosω * cosi) * y_orbital;
+  
+  const y_relative = (sinΩ * cosω + cosΩ * sinω * cosi) * x_orbital +
+                     (-sinΩ * sinω + cosΩ * cosω * cosi) * y_orbital;
+  
+  const z_relative = (sinω * sini) * x_orbital + (cosω * sini) * y_orbital;
+  
+  // Step 8: Add parent planet's position to get absolute position
+  return {
+    x: parentPosition.x + x_relative,
+    y: parentPosition.y + y_relative,
+    z: parentPosition.z + z_relative,
+  };
+}
+
+/**
+ * Generate orbit path for a moon around its parent planet
+ * Returns absolute positions in scene coordinates
+ * 
+ * @param moonParams - Moon's orbital parameters (semiMajorAxis should be in kilometers)
+ * @param parentPosition - Parent planet's current position
+ * @param numPoints - Number of points to generate
+ * @returns Array of [x, y, z] coordinates in absolute scene space
+ */
+export function generateMoonOrbitPath(
+  moonParams: OrbitalParams,
+  parentPosition: Vector3,
+  numPoints: number = 64
+): Array<[number, number, number]> {
+  const points: Array<[number, number, number]> = [];
+  const { orbitalPeriod } = moonParams;
+  
+  for (let i = 0; i < numPoints; i++) {
+    const time = (i / numPoints) * orbitalPeriod;
+    const pos = calculateMoonPosition(moonParams, parentPosition, time);
     points.push([pos.x, pos.y, pos.z]);
   }
   

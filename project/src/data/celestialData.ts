@@ -4,7 +4,7 @@
  * All data is scientifically accurate but scaled for visualization
  */
 
-import type { Star, Planet } from '../types';
+import type { Star, Planet, Moon } from '../types';
 
 // === The Sun ===
 
@@ -128,6 +128,539 @@ export const MARS: Planet = {
   axialTilt: 25.19, // degrees (similar to Earth, has seasons)
 };
 
+// === Gas Giants (Outer Planets) ===
+
+/**
+ * Jupiter - the largest planet with a faint ring system
+ * Data source: NASA Jupiter Fact Sheet
+ */
+export const JUPITER: Planet = {
+  id: 'jupiter',
+  name: 'Jupiter',
+  type: 'planet',
+  radius: 69_911, // km (11x Earth)
+  mass: 1.898e27, // kg
+  color: '#C88B3A', // Beige with brown bands
+  
+  // Orbital parameters
+  semiMajorAxis: 5.203, // AU
+  eccentricity: 0.0489,
+  orbitalPeriod: 4_332.59, // Earth days (11.86 Earth years)
+  inclination: 1.31, // degrees
+  longitudeOfAscendingNode: 100.47, // degrees
+  argumentOfPeriapsis: 273.87, // degrees
+  meanAnomalyAtEpoch: 20.02, // degrees at J2000
+  
+  // Rotation
+  rotationPeriod: 0.41, // Earth days (9.9 hours - fastest rotation!)
+  axialTilt: 3.13, // degrees (minimal tilt)
+  
+  // Ring system (very faint, discovered 1979)
+  // Jupiter's rings are extremely thin and dust-like, barely visible
+  rings: {
+    innerRadius: 122_500, // km (closer to planet, narrower band)
+    outerRadius: 129_000, // km (much thinner than Saturn's)
+    opacity: 0.18, // Extremely faint (reduced from 0.15)
+    color: '#8B7355', // Dusty brown (darker, less gold)
+  },
+};
+
+/**
+ * Saturn - the ringed planet with spectacular ring system
+ * Data source: NASA Saturn Fact Sheet
+ */
+export const SATURN: Planet = {
+  id: 'saturn',
+  name: 'Saturn',
+  type: 'planet',
+  radius: 58_232, // km (9x Earth)
+  mass: 5.683e26, // kg
+  color: '#F4D47C', // Pale gold
+  
+  // Orbital parameters
+  semiMajorAxis: 9.537, // AU
+  eccentricity: 0.0565,
+  orbitalPeriod: 10_759.22, // Earth days (29.46 Earth years)
+  inclination: 2.49, // degrees
+  longitudeOfAscendingNode: 113.66, // degrees
+  argumentOfPeriapsis: 339.39, // degrees
+  meanAnomalyAtEpoch: 317.02, // degrees at J2000
+  
+  // Rotation
+  rotationPeriod: 0.45, // Earth days (10.7 hours)
+  axialTilt: 26.73, // degrees (similar to Earth)
+  
+  // Ring system (iconic, bright and wide)
+  rings: {
+    innerRadius: 74_500, // km (D ring inner edge)
+    outerRadius: 140_000, // km (A ring outer edge)
+    opacity: 0.8, // Very visible
+    color: '#FAE5A5', // Pale yellowish (icy)
+  },
+};
+
+/**
+ * Uranus - the tilted ice giant with dark narrow rings
+ * Data source: NASA Uranus Fact Sheet
+ */
+export const URANUS: Planet = {
+  id: 'uranus',
+  name: 'Uranus',
+  type: 'planet',
+  radius: 25_362, // km (4x Earth)
+  mass: 8.681e25, // kg
+  color: '#4FD0E7', // Pale cyan
+  
+  // Orbital parameters
+  semiMajorAxis: 19.191, // AU
+  eccentricity: 0.0457,
+  orbitalPeriod: 30_688.5, // Earth days (84 Earth years)
+  inclination: 0.77, // degrees
+  longitudeOfAscendingNode: 74.01, // degrees
+  argumentOfPeriapsis: 96.56, // degrees
+  meanAnomalyAtEpoch: 142.24, // degrees at J2000
+  
+  // Rotation
+  rotationPeriod: 0.72, // Earth days (17.2 hours)
+  axialTilt: 97.77, // degrees (rolls on its side!)
+  
+  // Ring system (narrow, dark, discovered 1977)
+  rings: {
+    innerRadius: 42_000, // km (main rings)
+    outerRadius: 51_000, // km
+    opacity: 0.3, // Moderately visible
+    color: '#8BB8C0', // Cyan-gray
+  },
+};
+
+/**
+ * Neptune - the windiest planet with faint arc rings
+ * Data source: NASA Neptune Fact Sheet
+ */
+export const NEPTUNE: Planet = {
+  id: 'neptune',
+  name: 'Neptune',
+  type: 'planet',
+  radius: 24_622, // km (3.9x Earth)
+  mass: 1.024e26, // kg
+  color: '#4166F5', // Deep blue
+  
+  // Orbital parameters
+  semiMajorAxis: 30.069, // AU
+  eccentricity: 0.0113, // Nearly circular
+  orbitalPeriod: 60_182, // Earth days (164.8 Earth years)
+  inclination: 1.77, // degrees
+  longitudeOfAscendingNode: 131.78, // degrees
+  argumentOfPeriapsis: 276.34, // degrees
+  meanAnomalyAtEpoch: 256.23, // degrees at J2000
+  
+  // Rotation
+  rotationPeriod: 0.67, // Earth days (16.1 hours)
+  axialTilt: 28.32, // degrees
+  
+  // Ring system (faint arcs, discovered 1984)
+  rings: {
+    innerRadius: 53_000, // km
+    outerRadius: 63_000, // km
+    opacity: 0.1, // Very faint
+    color: '#7090B5', // Blue-gray
+  },
+};
+
+// === Moons ===
+
+// --- Earth's Moon ---
+
+/**
+ * Luna - Earth's only natural satellite
+ * Data source: NASA Moon Fact Sheet
+ */
+export const LUNA: Moon = {
+  id: 'luna',
+  name: 'Luna (Moon)',
+  type: 'moon',
+  parentBodyId: 'earth',
+  radius: 1_737.4, // km
+  mass: 7.342e22, // kg
+  color: '#C0C0C0', // Silver
+  
+  // Orbital parameters (around Earth)
+  semiMajorAxis: 384_400, // km from Earth
+  eccentricity: 0.0549,
+  orbitalPeriod: 27.32, // Earth days
+  inclination: 5.14, // degrees to ecliptic
+  longitudeOfAscendingNode: 125.08, // degrees
+  argumentOfPeriapsis: 318.15, // degrees
+  meanAnomalyAtEpoch: 135.27, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 27.32, // Earth days (same as orbital period)
+  axialTilt: 1.54, // degrees
+};
+
+// --- Mars' Moons ---
+
+/**
+ * Phobos - Mars' larger, inner moon
+ * Data source: NASA Mars Moons Fact Sheet
+ * NOTE: Distance and size manually adjusted for visibility (real Phobos is tiny and very close)
+ */
+export const PHOBOS: Moon = {
+  id: 'phobos',
+  name: 'Phobos',
+  type: 'moon',
+  parentBodyId: 'mars',
+  radius: 100, // km (scaled up from 11.27 km for visibility - ~7x larger)
+  mass: 1.066e16, // kg
+  color: '#8C7853', // Gray-brown (rocky)
+  
+  // Orbital parameters
+  semiMajorAxis: 25_000, // km from Mars (increased from 9,376 km to keep outside planet)
+  eccentricity: 0.0151,
+  orbitalPeriod: 0.319, // Earth days (7.66 hours)
+  inclination: 1.08, // degrees
+  longitudeOfAscendingNode: 0, // degrees
+  argumentOfPeriapsis: 0, // degrees
+  meanAnomalyAtEpoch: 0, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 0.319, // Earth days
+  axialTilt: 0, // degrees
+};
+
+/**
+ * Deimos - Mars' smaller, outer moon
+ * Data source: NASA Mars Moons Fact Sheet
+ * NOTE: Distance and size manually adjusted for visibility (real Deimos is extremely tiny)
+ */
+export const DEIMOS: Moon = {
+  id: 'deimos',
+  name: 'Deimos',
+  type: 'moon',
+  parentBodyId: 'mars',
+  radius: 80, // km (scaled up from 6.2 km for visibility - ~8x larger)
+  mass: 1.476e15, // kg
+  color: '#A89E91', // Light brown
+  
+  // Orbital parameters
+  semiMajorAxis: 40_000, // km from Mars (increased from 23,463 km for better spacing)
+  eccentricity: 0.0002, // Nearly circular
+  orbitalPeriod: 1.263, // Earth days (30.3 hours)
+  inclination: 1.79, // degrees
+  longitudeOfAscendingNode: 0, // degrees
+  argumentOfPeriapsis: 0, // degrees
+  meanAnomalyAtEpoch: 0, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 1.263, // Earth days
+  axialTilt: 0, // degrees
+};
+
+// --- Jupiter's Galilean Moons ---
+
+/**
+ * Io - Jupiter's volcanic moon
+ * Data source: NASA Jupiter Moons Fact Sheet
+ */
+export const IO: Moon = {
+  id: 'io',
+  name: 'Io',
+  type: 'moon',
+  parentBodyId: 'jupiter',
+  radius: 1_821.6, // km
+  mass: 8.932e22, // kg
+  color: '#FFD700', // Golden yellow (sulfur volcanoes)
+  
+  // Orbital parameters
+  semiMajorAxis: 421_700, // km from Jupiter
+  eccentricity: 0.0041,
+  orbitalPeriod: 1.769, // Earth days
+  inclination: 0.05, // degrees (very low)
+  longitudeOfAscendingNode: 0, // degrees
+  argumentOfPeriapsis: 0, // degrees
+  meanAnomalyAtEpoch: 0, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 1.769, // Earth days
+  axialTilt: 0, // degrees
+};
+
+/**
+ * Europa - Jupiter's ice-covered moon
+ * Data source: NASA Jupiter Moons Fact Sheet
+ */
+export const EUROPA: Moon = {
+  id: 'europa',
+  name: 'Europa',
+  type: 'moon',
+  parentBodyId: 'jupiter',
+  radius: 1_560.8, // km
+  mass: 4.800e22, // kg
+  color: '#F5E6D3', // Icy white
+  
+  // Orbital parameters
+  semiMajorAxis: 670_900, // km from Jupiter
+  eccentricity: 0.0094,
+  orbitalPeriod: 3.551, // Earth days
+  inclination: 0.47, // degrees
+  longitudeOfAscendingNode: 0, // degrees
+  argumentOfPeriapsis: 0, // degrees
+  meanAnomalyAtEpoch: 0, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 3.551, // Earth days
+  axialTilt: 0.1, // degrees
+};
+
+/**
+ * Ganymede - Largest moon in the solar system
+ * Data source: NASA Jupiter Moons Fact Sheet
+ */
+export const GANYMEDE: Moon = {
+  id: 'ganymede',
+  name: 'Ganymede',
+  type: 'moon',
+  parentBodyId: 'jupiter',
+  radius: 2_634.1, // km (larger than Mercury!)
+  mass: 1.482e23, // kg
+  color: '#A89E91', // Dark brown-gray
+  
+  // Orbital parameters
+  semiMajorAxis: 1_070_400, // km from Jupiter
+  eccentricity: 0.0013,
+  orbitalPeriod: 7.155, // Earth days
+  inclination: 0.20, // degrees
+  longitudeOfAscendingNode: 0, // degrees
+  argumentOfPeriapsis: 0, // degrees
+  meanAnomalyAtEpoch: 0, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 7.155, // Earth days
+  axialTilt: 0.33, // degrees
+};
+
+/**
+ * Callisto - Jupiter's heavily cratered moon
+ * Data source: NASA Jupiter Moons Fact Sheet
+ */
+export const CALLISTO: Moon = {
+  id: 'callisto',
+  name: 'Callisto',
+  type: 'moon',
+  parentBodyId: 'jupiter',
+  radius: 2_410.3, // km
+  mass: 1.076e23, // kg
+  color: '#8B7355', // Dark gray-brown
+  
+  // Orbital parameters
+  semiMajorAxis: 1_882_700, // km from Jupiter
+  eccentricity: 0.0074,
+  orbitalPeriod: 16.689, // Earth days
+  inclination: 0.19, // degrees
+  longitudeOfAscendingNode: 0, // degrees
+  argumentOfPeriapsis: 0, // degrees
+  meanAnomalyAtEpoch: 0, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 16.689, // Earth days
+  axialTilt: 0, // degrees
+};
+
+// --- Saturn's Major Moons ---
+
+/**
+ * Titan - Saturn's largest moon with thick atmosphere
+ * Data source: NASA Saturn Moons Fact Sheet
+ */
+export const TITAN: Moon = {
+  id: 'titan',
+  name: 'Titan',
+  type: 'moon',
+  parentBodyId: 'saturn',
+  radius: 2_574.7, // km (2nd largest moon in solar system)
+  mass: 1.345e23, // kg
+  color: '#FFA500', // Orange (thick hazy atmosphere)
+  
+  // Orbital parameters
+  semiMajorAxis: 1_221_870, // km from Saturn
+  eccentricity: 0.0288,
+  orbitalPeriod: 15.945, // Earth days
+  inclination: 0.35, // degrees
+  longitudeOfAscendingNode: 0, // degrees
+  argumentOfPeriapsis: 0, // degrees
+  meanAnomalyAtEpoch: 0, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 15.945, // Earth days
+  axialTilt: 0, // degrees
+};
+
+/**
+ * Enceladus - Saturn's icy moon with water geysers
+ * Data source: NASA Saturn Moons Fact Sheet
+ */
+export const ENCELADUS: Moon = {
+  id: 'enceladus',
+  name: 'Enceladus',
+  type: 'moon',
+  parentBodyId: 'saturn',
+  radius: 252.1, // km
+  mass: 1.080e20, // kg
+  color: '#F0F8FF', // Icy white (very bright surface)
+  
+  // Orbital parameters
+  semiMajorAxis: 238_020, // km from Saturn
+  eccentricity: 0.0047,
+  orbitalPeriod: 1.370, // Earth days
+  inclination: 0.02, // degrees
+  longitudeOfAscendingNode: 0, // degrees
+  argumentOfPeriapsis: 0, // degrees
+  meanAnomalyAtEpoch: 0, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 1.370, // Earth days
+  axialTilt: 0, // degrees
+};
+
+/**
+ * Mimas - Saturn's "Death Star" moon
+ * Data source: NASA Saturn Moons Fact Sheet
+ */
+export const MIMAS: Moon = {
+  id: 'mimas',
+  name: 'Mimas',
+  type: 'moon',
+  parentBodyId: 'saturn',
+  radius: 198.2, // km
+  mass: 3.750e19, // kg
+  color: '#D3D3D3', // Light gray
+  
+  // Orbital parameters
+  semiMajorAxis: 185_520, // km from Saturn
+  eccentricity: 0.0196,
+  orbitalPeriod: 0.942, // Earth days
+  inclination: 1.57, // degrees
+  longitudeOfAscendingNode: 0, // degrees
+  argumentOfPeriapsis: 0, // degrees
+  meanAnomalyAtEpoch: 0, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 0.942, // Earth days
+  axialTilt: 0, // degrees
+};
+
+// --- Uranus' Major Moons ---
+
+/**
+ * Titania - Uranus' largest moon
+ * Data source: NASA Uranus Moons Fact Sheet
+ */
+export const TITANIA: Moon = {
+  id: 'titania',
+  name: 'Titania',
+  type: 'moon',
+  parentBodyId: 'uranus',
+  radius: 788.9, // km
+  mass: 3.526e21, // kg
+  color: '#C0C0C0', // Gray
+  
+  // Orbital parameters
+  semiMajorAxis: 435_910, // km from Uranus
+  eccentricity: 0.0011,
+  orbitalPeriod: 8.706, // Earth days
+  inclination: 0.34, // degrees
+  longitudeOfAscendingNode: 0, // degrees
+  argumentOfPeriapsis: 0, // degrees
+  meanAnomalyAtEpoch: 0, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 8.706, // Earth days
+  axialTilt: 0, // degrees
+};
+
+/**
+ * Oberon - Uranus' second-largest moon
+ * Data source: NASA Uranus Moons Fact Sheet
+ */
+export const OBERON: Moon = {
+  id: 'oberon',
+  name: 'Oberon',
+  type: 'moon',
+  parentBodyId: 'uranus',
+  radius: 761.4, // km
+  mass: 3.014e21, // kg
+  color: '#A9A9A9', // Dark gray
+  
+  // Orbital parameters
+  semiMajorAxis: 583_520, // km from Uranus
+  eccentricity: 0.0014,
+  orbitalPeriod: 13.463, // Earth days
+  inclination: 0.07, // degrees
+  longitudeOfAscendingNode: 0, // degrees
+  argumentOfPeriapsis: 0, // degrees
+  meanAnomalyAtEpoch: 0, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 13.463, // Earth days
+  axialTilt: 0, // degrees
+};
+
+/**
+ * Miranda - Uranus' bizarre patchwork moon
+ * Data source: NASA Uranus Moons Fact Sheet
+ */
+export const MIRANDA: Moon = {
+  id: 'miranda',
+  name: 'Miranda',
+  type: 'moon',
+  parentBodyId: 'uranus',
+  radius: 235.8, // km
+  mass: 6.590e19, // kg
+  color: '#DCDCDC', // Light gray
+  
+  // Orbital parameters
+  semiMajorAxis: 129_390, // km from Uranus
+  eccentricity: 0.0013,
+  orbitalPeriod: 1.413, // Earth days
+  inclination: 4.23, // degrees (relatively high)
+  longitudeOfAscendingNode: 0, // degrees
+  argumentOfPeriapsis: 0, // degrees
+  meanAnomalyAtEpoch: 0, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 1.413, // Earth days
+  axialTilt: 0, // degrees
+};
+
+// --- Neptune's Major Moon ---
+
+/**
+ * Triton - Neptune's largest moon with retrograde orbit
+ * Data source: NASA Neptune Moons Fact Sheet
+ */
+export const TRITON: Moon = {
+  id: 'triton',
+  name: 'Triton',
+  type: 'moon',
+  parentBodyId: 'neptune',
+  radius: 1_353.4, // km
+  mass: 2.140e22, // kg
+  color: '#FFB6C1', // Pinkish (nitrogen ice)
+  
+  // Orbital parameters (RETROGRADE!)
+  semiMajorAxis: 354_759, // km from Neptune
+  eccentricity: 0.000016, // Nearly circular
+  orbitalPeriod: 5.877, // Earth days
+  inclination: 156.83, // degrees (retrograde orbit!)
+  longitudeOfAscendingNode: 0, // degrees
+  argumentOfPeriapsis: 0, // degrees
+  meanAnomalyAtEpoch: 0, // degrees
+  
+  // Rotation (tidally locked)
+  rotationPeriod: 5.877, // Earth days
+  axialTilt: 0, // degrees
+};
+
 // === Aggregated Exports ===
 
 /**
@@ -135,6 +668,18 @@ export const MARS: Planet = {
  * Ordered by distance from the Sun
  */
 export const INNER_PLANETS: Planet[] = [MERCURY, VENUS, EARTH, MARS];
+
+/**
+ * Array of all gas giants (Jupiter, Saturn, Uranus, Neptune)
+ * Ordered by distance from the Sun
+ */
+export const GAS_GIANTS: Planet[] = [JUPITER, SATURN, URANUS, NEPTUNE];
+
+/**
+ * Array of all planets (inner + gas giants)
+ * Ordered by distance from the Sun
+ */
+export const ALL_PLANETS: Planet[] = [...INNER_PLANETS, ...GAS_GIANTS];
 
 /**
  * Object containing all celestial bodies for easy lookup
@@ -145,11 +690,65 @@ export const CELESTIAL_BODIES = {
   VENUS,
   EARTH,
   MARS,
+  JUPITER,
+  SATURN,
+  URANUS,
+  NEPTUNE,
 } as const;
 
 /**
- * Get a celestial body by ID
+ * Array of all moons in the solar system
+ * Ordered by parent planet, then by distance from parent
  */
-export function getCelestialBody(id: string): Star | Planet | undefined {
-  return Object.values(CELESTIAL_BODIES).find(body => body.id === id);
+export const ALL_MOONS: Moon[] = [
+  LUNA,
+  PHOBOS,
+  DEIMOS,
+  IO,
+  EUROPA,
+  GANYMEDE,
+  CALLISTO,
+  TITAN,
+  ENCELADUS,
+  MIMAS,
+  TITANIA,
+  OBERON,
+  MIRANDA,
+  TRITON,
+];
+
+/**
+ * Moons organized by their parent planet
+ * Useful for rendering moons with their host planet
+ */
+export const MOONS_BY_PLANET: Record<string, Moon[]> = {
+  earth: [LUNA],
+  mars: [PHOBOS, DEIMOS],
+  jupiter: [IO, EUROPA, GANYMEDE, CALLISTO],
+  saturn: [TITAN, ENCELADUS, MIMAS],
+  uranus: [TITANIA, OBERON, MIRANDA],
+  neptune: [TRITON],
+};
+
+/**
+ * Get all moons for a specific planet by planet ID
+ * @param planetId - The ID of the planet
+ * @returns Array of moons orbiting the planet, or empty array if none
+ */
+export function getMoonsByPlanet(planetId: string): Moon[] {
+  return MOONS_BY_PLANET[planetId] || [];
+}
+
+/**
+ * Get a celestial body by ID
+ * @param id - The ID of the celestial body
+ * @returns The celestial body, or undefined if not found
+ */
+export function getCelestialBody(id: string): Star | Planet | Moon | undefined {
+  // Check main bodies
+  const mainBody = Object.values(CELESTIAL_BODIES).find(body => body.id === id);
+  if (mainBody) return mainBody;
+  
+  // Check moons
+  return ALL_MOONS.find(moon => moon.id === id);
 }
