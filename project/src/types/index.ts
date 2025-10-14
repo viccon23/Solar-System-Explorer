@@ -46,6 +46,28 @@ export interface Planet extends OrbitalBody {
   type: 'planet' | 'dwarf-planet';
   rotationPeriod: number; // in Earth days
   axialTilt: number; // in degrees
+  rings?: RingSystem; // optional ring system (gas giants only)
+}
+
+/**
+ * Moon (orbits a planet, not the Sun)
+ */
+export interface Moon extends OrbitalBody {
+  type: 'moon';
+  parentBodyId: string; // ID of the planet this moon orbits
+  rotationPeriod: number; // in Earth days
+  axialTilt: number; // in degrees
+}
+
+/**
+ * Planetary ring system (for gas giants)
+ */
+export interface RingSystem {
+  innerRadius: number; // in kilometers
+  outerRadius: number; // in kilometers
+  opacity: number; // 0-1 for transparency (0 = invisible, 1 = opaque)
+  color: string; // hex color code
+  tilt?: number; // optional additional tilt in degrees (beyond planet's axial tilt)
 }
 
 // === Orbital Calculation Types ===
