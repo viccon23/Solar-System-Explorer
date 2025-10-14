@@ -1,20 +1,37 @@
 /**
  * SolarSystemScene - Main 3D scene component
- * Renders the Sun, all 8 planets, 15 moons, rings, and orbit paths within a Three.js canvas
+ * Renders the Sun, all 8 planets, 15 moons, rings, asteroid belt, and orbit paths
  */
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Sun } from './Sun';
 import { Planet } from './Planet';
 import { Moon } from './Moon';
 import { OrbitPath } from './OrbitPath';
 import { MoonOrbitPath } from './MoonOrbitPath';
+import { AsteroidBelt } from './AsteroidBelt';
+import { NamedAsteroid } from './NamedAsteroid';
 import { FlyControls } from '../components/FlyControls';
-import { SUN, ALL_PLANETS, ALL_MOONS } from '../data/celestialData';
+import { SUN, ALL_PLANETS, ALL_MOONS, NAMED_ASTEROIDS } from '../data/celestialData';
 import { CAMERA_BOUNDS } from '../utils/constants';
+import { useShowAsteroids, useAsteroidDensity } from '../store/useAppStore';
 
 export const SolarSystemScene: React.FC = () => {
+  // Get asteroid belt state
+  const showAsteroids = useShowAsteroids();
+  const asteroidDensity = useAsteroidDensity();
+  
+  // Calculate asteroid count from density setting
+  const asteroidCount = useMemo(() => {
+    switch (asteroidDensity) {
+      case 'sparse': return 500;
+      case 'normal': return 2000;
+      case 'dense': return 5000;
+      default: return 2000;
+    }
+  }, [asteroidDensity]);
+  
   return (
     <Canvas
       camera={{
@@ -62,6 +79,16 @@ export const SolarSystemScene: React.FC = () => {
           {/* Moon */}
           <Moon moon={moon} />
         </React.Fragment>
+      ))}
+      
+      {/* Asteroid Belt (procedural, instanced rendering) */}
+      {showAsteroids && (
+        <AsteroidBelt count={asteroidCount} visible={true} />
+      )}
+      
+      {/* Named Asteroids (Ceres, Vesta, Pallas, Hygiea, Eros) */}
+      {showAsteroids && NAMED_ASTEROIDS.map((asteroid) => (
+        <NamedAsteroid key={asteroid.id} asteroid={asteroid} />
       ))}
     </Canvas>
   );

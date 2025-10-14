@@ -4,14 +4,16 @@
  */
 
 import React, { type ChangeEvent } from 'react';
-import { useAppStore, useIsPaused, useTimeScale, useShowOrbits } from '../store/useAppStore';
+import { useAppStore, useIsPaused, useTimeScale, useShowOrbits, useShowAsteroids, useAsteroidDensity } from '../store/useAppStore';
 import styles from './SimulationControls.module.css';
 
 export const SimulationControls: React.FC = () => {
   const isPaused = useIsPaused();
   const timeScale = useTimeScale();
   const showOrbits = useShowOrbits();
-  const { togglePause, setTimeScale, toggleShowOrbits } = useAppStore();
+  const showAsteroids = useShowAsteroids();
+  const asteroidDensity = useAsteroidDensity();
+  const { togglePause, setTimeScale, toggleShowOrbits, toggleShowAsteroids, setAsteroidDensity } = useAppStore();
   
   // Convert timeScale to logarithmic slider value
   const sliderValue = Math.log10(timeScale);
@@ -64,6 +66,37 @@ export const SimulationControls: React.FC = () => {
       >
         Orbits: {showOrbits ? 'ON' : 'OFF'}
       </button>
+      
+      {/* Asteroid Belt Toggle */}
+      <button
+        onClick={toggleShowAsteroids}
+        className={styles.controlButton}
+        aria-label="Toggle asteroid belt"
+        title={`${showAsteroids ? 'Hide' : 'Show'} asteroid belt`}
+      >
+        Asteroids: {showAsteroids ? 'ON' : 'OFF'}
+      </button>
+      
+      {/* Asteroid Density Selector (only shown when asteroids are visible) */}
+      {showAsteroids && (
+        <div className={styles.densityContainer}>
+          <label htmlFor="density-select" className={styles.densityLabel}>
+            Density:
+          </label>
+          <select
+            id="density-select"
+            value={asteroidDensity}
+            onChange={(e) => setAsteroidDensity(e.target.value as 'sparse' | 'normal' | 'dense')}
+            className={styles.densitySelect}
+            aria-label="Asteroid density"
+            title="Adjust number of rendered asteroids (affects performance)"
+          >
+            <option value="sparse">Sparse (500)</option>
+            <option value="normal">Normal (2,000)</option>
+            <option value="dense">Dense (5,000)</option>
+          </select>
+        </div>
+      )}
     </div>
   );
 };

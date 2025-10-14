@@ -24,6 +24,9 @@ interface AppStore extends AppState {
   setShowOrbits: (show: boolean) => void;
   toggleShowLabels: () => void;
   setShowLabels: (show: boolean) => void;
+  toggleShowAsteroids: () => void;
+  setShowAsteroids: (show: boolean) => void;
+  setAsteroidDensity: (density: 'sparse' | 'normal' | 'dense') => void;
   
   // Camera actions
   setCameraState: (state: Partial<CameraState>) => void;
@@ -39,6 +42,8 @@ const initialState: AppState = {
   timeScale: 365, // 1 Earth year per real second (for visibility)
   showOrbits: true,
   showLabels: true,
+  showAsteroids: true, // Asteroids visible by default
+  asteroidDensity: 'normal', // 2000 asteroids by default
   cameraState: {
     position: [100, 50, 100], // Start with a good overview angle
     target: [0, 0, 0], // Look at the Sun
@@ -68,6 +73,9 @@ export const useAppStore = create<AppStore>()(
       setShowOrbits: (show) => set({ showOrbits: show }),
       toggleShowLabels: () => set((state) => ({ showLabels: !state.showLabels })),
       setShowLabels: (show) => set({ showLabels: show }),
+      toggleShowAsteroids: () => set((state) => ({ showAsteroids: !state.showAsteroids })),
+      setShowAsteroids: (show) => set({ showAsteroids: show }),
+      setAsteroidDensity: (density) => set({ asteroidDensity: density }),
       
       // Camera
       setCameraState: (newState) => 
@@ -106,6 +114,16 @@ export const useShowOrbits = () => useAppStore((state) => state.showOrbits);
  * Get whether labels are visible
  */
 export const useShowLabels = () => useAppStore((state) => state.showLabels);
+
+/**
+ * Get whether asteroids are visible
+ */
+export const useShowAsteroids = () => useAppStore((state) => state.showAsteroids);
+
+/**
+ * Get the current asteroid density setting
+ */
+export const useAsteroidDensity = () => useAppStore((state) => state.asteroidDensity);
 
 /**
  * Get the current camera state

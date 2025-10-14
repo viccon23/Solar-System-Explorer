@@ -54,6 +54,14 @@ export const MOON_SIZE_SCALE = 0.00008;
 export const RING_SCALE = 0.0001;
 
 /**
+ * Scaling factor for asteroid sizes
+ * Asteroids are much smaller than planets (0.1-200 km vs 5,000-150,000 km)
+ * so they need a much larger scale factor to be visible
+ * This makes a 1 km asteroid approximately 0.1 scene units
+ */
+export const ASTEROID_SIZE_SCALE = 0.1;
+
+/**
  * Camera bounds for viewing the entire solar system
  * These values define how far the camera can zoom out
  */

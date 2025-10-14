@@ -12,6 +12,12 @@ import {
   MARS,
   INNER_PLANETS,
   CELESTIAL_BODIES,
+  NAMED_ASTEROIDS,
+  CERES,
+  VESTA,
+  PALLAS,
+  HYGIEA,
+  EROS,
   getCelestialBody,
 } from './celestialData';
 
@@ -299,3 +305,177 @@ describe('Physical realism checks', () => {
     });
   });
 });
+
+describe('Named Asteroids', () => {
+  describe('NAMED_ASTEROIDS array', () => {
+    it('should contain 5 asteroids', () => {
+      expect(NAMED_ASTEROIDS).toHaveLength(5);
+    });
+
+    it('should have all unique IDs', () => {
+      const ids = NAMED_ASTEROIDS.map(a => a.id);
+      const uniqueIds = new Set(ids);
+      expect(uniqueIds.size).toBe(5);
+    });
+
+    it('should all have type asteroid', () => {
+      NAMED_ASTEROIDS.forEach(asteroid => {
+        expect(asteroid.type).toBe('asteroid');
+      });
+    });
+  });
+
+  describe('CERES', () => {
+    it('should have correct ID and name', () => {
+      expect(CERES.id).toBe('ceres');
+      expect(CERES.name).toBe('Ceres');
+    });
+
+    it('should be the largest asteroid', () => {
+      // Ceres should be larger than all other named asteroids
+      NAMED_ASTEROIDS.forEach(asteroid => {
+        if (asteroid.id !== 'ceres') {
+          expect(CERES.radius).toBeGreaterThan(asteroid.radius);
+        }
+      });
+    });
+
+    it('should have orbital parameters in main belt range', () => {
+      expect(CERES.semiMajorAxis).toBeGreaterThanOrEqual(2.2);
+      expect(CERES.semiMajorAxis).toBeLessThanOrEqual(3.3);
+      expect(CERES.eccentricity).toBeGreaterThan(0);
+      expect(CERES.eccentricity).toBeLessThan(0.3);
+    });
+
+    it('should have realistic physical properties', () => {
+      expect(CERES.radius).toBeGreaterThan(400); // ~473 km
+      expect(CERES.mass).toBeGreaterThan(0);
+      expect(CERES.rotationPeriod).toBeGreaterThan(0);
+    });
+  });
+
+  describe('VESTA', () => {
+    it('should have correct ID and name', () => {
+      expect(VESTA.id).toBe('vesta');
+      expect(VESTA.name).toBe('Vesta');
+    });
+
+    it('should be second largest', () => {
+      // Vesta should be larger than Pallas, Hygiea, Eros
+      expect(VESTA.radius).toBeLessThan(CERES.radius);
+      expect(VESTA.radius).toBeGreaterThan(PALLAS.radius);
+    });
+
+    it('should have main belt orbit', () => {
+      expect(VESTA.semiMajorAxis).toBeGreaterThanOrEqual(2.2);
+      expect(VESTA.semiMajorAxis).toBeLessThanOrEqual(3.3);
+    });
+  });
+
+  describe('PALLAS', () => {
+    it('should have correct ID and name', () => {
+      expect(PALLAS.id).toBe('pallas');
+      expect(PALLAS.name).toBe('Pallas');
+    });
+
+    it('should have high inclination orbit', () => {
+      // Pallas is known for unusually high inclination
+      expect(PALLAS.inclination).toBeGreaterThan(30);
+    });
+
+    it('should have main belt orbit', () => {
+      expect(PALLAS.semiMajorAxis).toBeGreaterThanOrEqual(2.2);
+      expect(PALLAS.semiMajorAxis).toBeLessThanOrEqual(3.3);
+    });
+  });
+
+  describe('HYGIEA', () => {
+    it('should have correct ID and name', () => {
+      expect(HYGIEA.id).toBe('hygiea');
+      expect(HYGIEA.name).toBe('Hygiea');
+    });
+
+    it('should be in outer main belt', () => {
+      // Hygiea orbits near 3.14 AU
+      expect(HYGIEA.semiMajorAxis).toBeGreaterThan(3.0);
+      expect(HYGIEA.semiMajorAxis).toBeLessThanOrEqual(3.3);
+    });
+  });
+
+  describe('EROS', () => {
+    it('should have correct ID and name', () => {
+      expect(EROS.id).toBe('eros');
+      expect(EROS.name).toBe('Eros');
+    });
+
+    it('should be a near-Earth asteroid (outside main belt)', () => {
+      // Eros orbits at ~1.46 AU (closer than main belt)
+      expect(EROS.semiMajorAxis).toBeLessThan(2.0);
+      expect(EROS.semiMajorAxis).toBeGreaterThan(1.0);
+    });
+
+    it('should be much smaller than main belt asteroids', () => {
+      // Eros is tiny compared to others
+      expect(EROS.radius).toBeLessThan(HYGIEA.radius);
+      expect(EROS.radius).toBeLessThan(20); // < 20 km
+    });
+
+    it('should have higher eccentricity (crosses Mars orbit)', () => {
+      expect(EROS.eccentricity).toBeGreaterThan(0.2);
+    });
+  });
+
+  describe('All asteroids orbital parameters', () => {
+    it('should have valid eccentricity (0-1)', () => {
+      NAMED_ASTEROIDS.forEach(asteroid => {
+        expect(asteroid.eccentricity).toBeGreaterThanOrEqual(0);
+        expect(asteroid.eccentricity).toBeLessThan(1);
+      });
+    });
+
+    it('should have positive orbital periods', () => {
+      NAMED_ASTEROIDS.forEach(asteroid => {
+        expect(asteroid.orbitalPeriod).toBeGreaterThan(0);
+      });
+    });
+
+    it('should have positive rotation periods', () => {
+      NAMED_ASTEROIDS.forEach(asteroid => {
+        expect(asteroid.rotationPeriod).toBeGreaterThan(0);
+      });
+    });
+
+    it('should have valid inclinations (0-180°)', () => {
+      NAMED_ASTEROIDS.forEach(asteroid => {
+        expect(asteroid.inclination).toBeGreaterThanOrEqual(0);
+        expect(asteroid.inclination).toBeLessThanOrEqual(180);
+      });
+    });
+
+    it('should have valid hex colors', () => {
+      NAMED_ASTEROIDS.forEach(asteroid => {
+        expect(asteroid.color).toMatch(/^#[0-9A-F]{6}$/i);
+      });
+    });
+  });
+
+  describe('getCelestialBody with asteroids', () => {
+    it('should find Ceres by ID', () => {
+      const body = getCelestialBody('ceres');
+      expect(body).toBeDefined();
+      expect(body?.name).toBe('Ceres');
+    });
+
+    it('should find Vesta by ID', () => {
+      const body = getCelestialBody('vesta');
+      expect(body).toBeDefined();
+      expect(body?.name).toBe('Vesta');
+    });
+
+    it('should return undefined for non-existent asteroid', () => {
+      const body = getCelestialBody('fake-asteroid');
+      expect(body).toBeUndefined();
+    });
+  });
+});
+
