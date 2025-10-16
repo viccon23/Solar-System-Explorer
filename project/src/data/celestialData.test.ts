@@ -248,7 +248,7 @@ describe('getCelestialBody function', () => {
   });
 
   it('should return undefined for non-existent ID', () => {
-    const notFound = getCelestialBody('jupiter');
+    const notFound = getCelestialBody('non-existent-body-12345');
     expect(notFound).toBeUndefined();
   });
 

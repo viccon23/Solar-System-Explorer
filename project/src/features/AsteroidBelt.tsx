@@ -2,7 +2,7 @@
  * AsteroidBelt component - renders thousands of procedural asteroids using instanced rendering
  * Uses THREE.InstancedMesh for optimal performance with minimal draw calls
  * 
- * PERFORMANCE CRITICAL: Must maintain 30+ FPS with 2,000-5,000 asteroids
+ * PERFORMANCE CRITICAL: Must maintain 30+ FPS with 10,000 asteroids
  */
 
 import React, { useRef, useMemo, useEffect } from 'react';
@@ -15,7 +15,7 @@ import { SCALE_DISTANCE_FACTOR, ASTEROID_SIZE_SCALE } from '../utils/constants';
 import type { ProceduralAsteroid } from '../types';
 
 interface AsteroidBeltProps {
-  count?: number; // Number of asteroids to generate (default: 2000)
+  count?: number; // Number of asteroids to generate (default: 15000)
   visible?: boolean; // Toggle visibility (default: true)
 }
 
@@ -61,7 +61,7 @@ function createAsteroidGeometry(): THREE.BufferGeometry {
 }
 
 export const AsteroidBelt: React.FC<AsteroidBeltProps> = React.memo(({ 
-  count = 2000, 
+  count = 15000, 
   visible = true 
 }) => {
   const meshRef = useRef<THREE.InstancedMesh>(null);

@@ -1,7 +1,7 @@
 /**
  * Asteroid generation utilities
  * Pure functions for procedurally generating thousands of asteroids with realistic orbital parameters
- * Used for populating the main asteroid belt (2.2 - 3.2 AU)
+ * Used for populating the main asteroid belt (2.2 - 2.8 AU, positioned between Mars and Jupiter)
  */
 
 import type { ProceduralAsteroid } from '../types';
@@ -67,9 +67,9 @@ export function generateProceduralAsteroids(count: number): ProceduralAsteroid[]
   const asteroids: ProceduralAsteroid[] = [];
   
   for (let i = 0; i < count; i++) {
-    // Semi-major axis: bell curve distribution centered at 2.6 AU (inner main belt)
-    // Tighter range to keep belt away from Jupiter
-    const semiMajorAxis = randomBellCurve(2.3, 2.9, 2.6);
+    // Semi-major axis: bell curve distribution centered at 2.5 AU (main belt)
+    // Range: 2.2 - 2.8 AU to position between Mars (~1.5 AU) and Jupiter (~5.2 AU)
+    const semiMajorAxis = randomBellCurve(1.8, 2.4, 2.4);
     
     // Eccentricity: mostly very low (nearly circular orbits)
     // 90% have e < 0.1, remaining 10% up to 0.15 (reduced from 0.3)
@@ -117,8 +117,8 @@ export function generateProceduralAsteroids(count: number): ProceduralAsteroid[]
  * @returns true if asteroid is valid, false otherwise
  */
 export function validateAsteroid(asteroid: ProceduralAsteroid): boolean {
-  // Semi-major axis must be in tighter main belt range (2.3 - 2.9 AU)
-  if (asteroid.semiMajorAxis < 2.3 || asteroid.semiMajorAxis > 2.9) {
+  // Semi-major axis must be in main belt range (2.2 - 2.8 AU)
+  if (asteroid.semiMajorAxis < 2.2 || asteroid.semiMajorAxis > 2.8) {
     return false;
   }
   

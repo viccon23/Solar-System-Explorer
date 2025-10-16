@@ -76,8 +76,8 @@ export interface Asteroid extends OrbitalBody {
  * Contains only essential orbital parameters to minimize memory usage
  */
 export interface ProceduralAsteroid {
-  semiMajorAxis: number; // in AU (2.2 - 3.2 for main belt)
-  eccentricity: number; // 0.0 - 0.3 (mostly low eccentricity)
+  semiMajorAxis: number; // in AU (1.8 - 2.8 for main belt, between Mars and Jupiter)
+  eccentricity: number; // 0.0 - 0.15 (mostly low eccentricity)
   inclination: number; // in degrees (0 - 20, mostly < 10)
   longitudeOfAscendingNode: number; // in degrees (0 - 360)
   argumentOfPeriapsis: number; // in degrees (0 - 360)
@@ -140,7 +140,6 @@ export interface AppState {
   timeScale: number; // simulation speed multiplier
   showOrbits: boolean;
   showLabels: boolean;
-  showAsteroids: boolean; // show/hide asteroid belt
-  asteroidDensity: 'sparse' | 'normal' | 'dense'; // asteroid count (500/2000/5000)
+  showAsteroids: boolean; // show/hide asteroid belt (10,000 asteroids)
   cameraState: CameraState;
 }

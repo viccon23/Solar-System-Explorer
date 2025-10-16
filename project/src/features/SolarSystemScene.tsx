@@ -3,7 +3,7 @@
  * Renders the Sun, all 8 planets, 15 moons, rings, asteroid belt, and orbit paths
  */
 
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Sun } from './Sun';
 import { Planet } from './Planet';
@@ -15,22 +15,11 @@ import { NamedAsteroid } from './NamedAsteroid';
 import { FlyControls } from '../components/FlyControls';
 import { SUN, ALL_PLANETS, ALL_MOONS, NAMED_ASTEROIDS } from '../data/celestialData';
 import { CAMERA_BOUNDS } from '../utils/constants';
-import { useShowAsteroids, useAsteroidDensity } from '../store/useAppStore';
+import { useShowAsteroids } from '../store/useAppStore';
 
 export const SolarSystemScene: React.FC = () => {
   // Get asteroid belt state
   const showAsteroids = useShowAsteroids();
-  const asteroidDensity = useAsteroidDensity();
-  
-  // Calculate asteroid count from density setting
-  const asteroidCount = useMemo(() => {
-    switch (asteroidDensity) {
-      case 'sparse': return 500;
-      case 'normal': return 2000;
-      case 'dense': return 5000;
-      default: return 2000;
-    }
-  }, [asteroidDensity]);
   
   return (
     <Canvas
@@ -81,9 +70,9 @@ export const SolarSystemScene: React.FC = () => {
         </React.Fragment>
       ))}
       
-      {/* Asteroid Belt (procedural, instanced rendering) */}
+      {/* Asteroid Belt (procedural, instanced rendering) - 10,000 asteroids */}
       {showAsteroids && (
-        <AsteroidBelt count={asteroidCount} visible={true} />
+        <AsteroidBelt count={10000} visible={true} />
       )}
       
       {/* Named Asteroids (Ceres, Vesta, Pallas, Hygiea, Eros) */}
