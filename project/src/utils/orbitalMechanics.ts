@@ -175,7 +175,14 @@ export function calculateOrbitalPosition(
   
   const z = (sinω * sini) * x_orbital + (cosω * sini) * y_orbital;
   
-  return { x, y, z };
+  // Apply coordinate transformation: rotate orbital plane to horizontal (XZ)
+  // Original system had orbits around Z-axis, transform to orbits around Y-axis
+  // This makes the solar system appear "flat" when viewed from above
+  return { 
+    x: x,      // X unchanged (horizontal component)
+    y: z,      // Z becomes Y (vertical - planets orbit around this axis)
+    z: -y      // Y becomes -Z (maintains right-hand coordinate system)
+  };
 }
 
 /**
@@ -278,11 +285,17 @@ export function calculateMoonPosition(
   
   const z_relative = (sinω * sini) * x_orbital + (cosω * sini) * y_orbital;
   
+  // Apply coordinate transformation to match horizontal orbital plane
+  // (same transformation as calculateOrbitalPosition)
+  const x_transformed = x_relative;
+  const y_transformed = z_relative;
+  const z_transformed = -y_relative;
+  
   // Step 8: Add parent planet's position to get absolute position
   return {
-    x: parentPosition.x + x_relative,
-    y: parentPosition.y + y_relative,
-    z: parentPosition.z + z_relative,
+    x: parentPosition.x + x_transformed,
+    y: parentPosition.y + y_transformed,
+    z: parentPosition.z + z_transformed,
   };
 }
 

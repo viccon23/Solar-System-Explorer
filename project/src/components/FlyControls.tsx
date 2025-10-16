@@ -14,7 +14,7 @@ interface FlyControlsProps {
 }
 
 export const FlyControls: React.FC<FlyControlsProps> = ({
-  moveSpeed = 50,
+  moveSpeed = 100, // Increased from 50 for faster base movement
   lookSpeed = 0.002,
   bounds = 500,
 }) => {
@@ -117,17 +117,21 @@ export const FlyControls: React.FC<FlyControlsProps> = ({
       velocity.sub(right);
     }
     
-    // Up/Down with Space/Shift
+    // Up/Down with Space/Ctrl
     if (keysPressed.current.has('space')) {
-      velocity.y += 1;
+      velocity.y += 1; // Up
     }
-    if (keysPressed.current.has('shiftleft') || keysPressed.current.has('shiftright')) {
-      velocity.y -= 1;
+    if (keysPressed.current.has('controlleft') || keysPressed.current.has('controlright')) {
+      velocity.y -= 1; // Down
     }
+    
+    // Check for sprint modifier (Shift for 3x speed boost)
+    const isSprinting = keysPressed.current.has('shiftleft') || keysPressed.current.has('shiftright');
+    const speedMultiplier = isSprinting ? 3 : 1;
     
     // Apply movement
     if (velocity.length() > 0) {
-      velocity.normalize().multiplyScalar(moveSpeed * delta);
+      velocity.normalize().multiplyScalar(moveSpeed * speedMultiplier * delta);
       camera.position.add(velocity);
       
       // Apply bounds to keep camera from going too far

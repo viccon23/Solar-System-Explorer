@@ -5,6 +5,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { Html } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
 import type { Planet as PlanetType } from '../types';
 import { SCALE_SIZE_FACTOR, GAS_GIANT_SIZE_SCALE } from '../utils/constants';
 import { useOrbit } from '../hooks/useOrbit';
@@ -18,6 +19,7 @@ interface PlanetProps {
 
 export const Planet: React.FC<PlanetProps> = React.memo(({ planet, scale = 1 }) => {
   const [hovered, setHovered] = useState(false);
+  const [labelPosition, setLabelPosition] = useState<[number, number, number]>([0, 0, 0]);
   
   // Get state from store
   const isPaused = useIsPaused();
@@ -35,6 +37,19 @@ export const Planet: React.FC<PlanetProps> = React.memo(({ planet, scale = 1 }) 
   
   // Use orbit hook for position updates
   const meshRef = useOrbit({ planet, isPaused, timeScale });
+  
+  // Update label position every frame to follow the planet
+  // Standard label positioning: scaledRadius + 2 units above center
+  // This keeps labels close but prevents overlap with geometry
+  useFrame(() => {
+    if (meshRef.current) {
+      setLabelPosition([
+        meshRef.current.position.x,
+        meshRef.current.position.y + scaledRadius + 2,
+        meshRef.current.position.z
+      ]);
+    }
+  });
   
   // Handle click
   const handleClick = () => {
@@ -65,14 +80,25 @@ export const Planet: React.FC<PlanetProps> = React.memo(({ planet, scale = 1 }) 
         )}
       </mesh>
       
-      {/* Label on hover */}
-      {hovered && showLabels && meshRef.current && (
-        <Html position={[
-          meshRef.current.position.x,
-          meshRef.current.position.y + scaledRadius + 2,
-          meshRef.current.position.z
-        ]} center>
-          <div className="planet-label">{planet.name}</div>
+      {/* Always show label for planets when labels are enabled */}
+      {showLabels && meshRef.current && (
+        <Html position={labelPosition} center>
+          <div 
+            style={{
+              background: hovered ? 'rgba(0, 0, 0, 0.9)' : 'rgba(0, 0, 0, 0.7)',
+              color: 'white',
+              padding: '4px 8px',
+              borderRadius: '4px',
+              fontSize: hovered ? '16px' : '12px',
+              fontFamily: 'Arial, sans-serif',
+              whiteSpace: 'nowrap',
+              pointerEvents: 'none',
+              fontWeight: hovered ? 'bold' : 'normal',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            {planet.name}
+          </div>
         </Html>
       )}
     </>

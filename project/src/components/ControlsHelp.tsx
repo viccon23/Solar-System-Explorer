@@ -38,7 +38,8 @@ export const ControlsHelp: React.FC = () => {
           <ul>
             <li><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> - Fly around</li>
             <li><kbd>Space</kbd> - Move up</li>
-            <li><kbd>Shift</kbd> - Move down</li>
+            <li><kbd>Ctrl</kbd> - Move down</li>
+            <li><kbd>Shift</kbd> - Sprint (3x speed boost)</li>
           </ul>
         </div>
         <div className={styles.section}>

@@ -1,7 +1,15 @@
 /**
  * Astronomical data for celestial bodies in the solar system
- * Data sources: NASA Planetary Fact Sheets (https://nssdc.gsfc.nasa.gov/planetary/factsheet/)
- * All data is scientifically accurate but scaled for visualization
+ * 
+ * Data Sources:
+ * - Planets: NASA Planetary Fact Sheets (https://nssdc.gsfc.nasa.gov/planetary/factsheet/)
+ * - Moons: JPL Solar System Dynamics - Satellite Mean Elements (https://ssd.jpl.nasa.gov/sats/elem/)
+ * 
+ * Orbital Elements Epoch: J2000 (2000-Jan-01 12:00 TT)
+ * Retrieved: 2025-10-16
+ * 
+ * Note: All data is scientifically accurate but some sizes/distances scaled for visualization.
+ * Orbital elements (a, e, i, ω, Ω, M) are from authoritative JPL sources.
  */
 
 import type { Star, Planet, Moon, Asteroid } from '../types';
@@ -159,9 +167,9 @@ export const JUPITER: Planet = {
   // Jupiter's rings are extremely thin and dust-like, barely visible
   rings: {
     innerRadius: 122_500, // km (closer to planet, narrower band)
-    outerRadius: 129_000, // km (much thinner than Saturn's)
-    opacity: 0.18, // Extremely faint (reduced from 0.15)
-    color: '#8B7355', // Dusty brown (darker, less gold)
+    outerRadius: 126_000, // km (much thinner than Saturn's)
+    opacity: 0.85, // Extremely faint (reduced from 0.15)
+    color: '#fcc47fff', // Dusty brown (darker, less gold)
   },
 };
 
@@ -273,7 +281,7 @@ export const NEPTUNE: Planet = {
 
 /**
  * Luna - Earth's only natural satellite
- * Data source: NASA Moon Fact Sheet
+ * Data source: JPL DE405/LE405 Mean Elements (Epoch J2000)
  */
 export const LUNA: Moon = {
   id: 'luna',
@@ -284,11 +292,11 @@ export const LUNA: Moon = {
   mass: 7.342e22, // kg
   color: '#C0C0C0', // Silver
   
-  // Orbital parameters (around Earth)
+  // Orbital parameters (around Earth) - JPL DE405/LE405
   semiMajorAxis: 384_400, // km from Earth
-  eccentricity: 0.0549,
+  eccentricity: 0.0554,
   orbitalPeriod: 27.32, // Earth days
-  inclination: 5.14, // degrees to ecliptic
+  inclination: 5.16, // degrees to ecliptic
   longitudeOfAscendingNode: 125.08, // degrees
   argumentOfPeriapsis: 318.15, // degrees
   meanAnomalyAtEpoch: 135.27, // degrees
@@ -302,7 +310,7 @@ export const LUNA: Moon = {
 
 /**
  * Phobos - Mars' larger, inner moon
- * Data source: NASA Mars Moons Fact Sheet
+ * Data source: JPL MAR099 Mean Elements (Epoch J2000)
  * NOTE: Distance and size manually adjusted for visibility (real Phobos is tiny and very close)
  */
 export const PHOBOS: Moon = {
@@ -314,14 +322,14 @@ export const PHOBOS: Moon = {
   mass: 1.066e16, // kg
   color: '#8C7853', // Gray-brown (rocky)
   
-  // Orbital parameters
+  // Orbital parameters - JPL MAR099
   semiMajorAxis: 25_000, // km from Mars (increased from 9,376 km to keep outside planet)
-  eccentricity: 0.0151,
+  eccentricity: 0.0152,
   orbitalPeriod: 0.319, // Earth days (7.66 hours)
-  inclination: 1.08, // degrees
-  longitudeOfAscendingNode: 0, // degrees
-  argumentOfPeriapsis: 0, // degrees
-  meanAnomalyAtEpoch: 0, // degrees
+  inclination: 26.04, // degrees (to Laplace plane)
+  longitudeOfAscendingNode: 164.931, // degrees
+  argumentOfPeriapsis: 150.247, // degrees
+  meanAnomalyAtEpoch: 92.474, // degrees
   
   // Rotation (tidally locked)
   rotationPeriod: 0.319, // Earth days
@@ -330,7 +338,7 @@ export const PHOBOS: Moon = {
 
 /**
  * Deimos - Mars' smaller, outer moon
- * Data source: NASA Mars Moons Fact Sheet
+ * Data source: JPL MAR099 Mean Elements (Epoch J2000)
  * NOTE: Distance and size manually adjusted for visibility (real Deimos is extremely tiny)
  */
 export const DEIMOS: Moon = {
@@ -342,14 +350,14 @@ export const DEIMOS: Moon = {
   mass: 1.476e15, // kg
   color: '#A89E91', // Light brown
   
-  // Orbital parameters
+  // Orbital parameters - JPL MAR099
   semiMajorAxis: 40_000, // km from Mars (increased from 23,463 km for better spacing)
-  eccentricity: 0.0002, // Nearly circular
+  eccentricity: 0.0003, // Nearly circular
   orbitalPeriod: 1.263, // Earth days (30.3 hours)
-  inclination: 1.79, // degrees
-  longitudeOfAscendingNode: 0, // degrees
-  argumentOfPeriapsis: 0, // degrees
-  meanAnomalyAtEpoch: 0, // degrees
+  inclination: 27.58, // degrees (to Laplace plane)
+  longitudeOfAscendingNode: 24.496, // degrees
+  argumentOfPeriapsis: 290.496, // degrees
+  meanAnomalyAtEpoch: 296.230, // degrees
   
   // Rotation (tidally locked)
   rotationPeriod: 1.263, // Earth days
@@ -360,7 +368,7 @@ export const DEIMOS: Moon = {
 
 /**
  * Io - Jupiter's volcanic moon
- * Data source: NASA Jupiter Moons Fact Sheet
+ * Data source: JPL JOV/SAT Mean Elements (Epoch J2000)
  */
 export const IO: Moon = {
   id: 'io',
@@ -371,14 +379,14 @@ export const IO: Moon = {
   mass: 8.932e22, // kg
   color: '#FFD700', // Golden yellow (sulfur volcanoes)
   
-  // Orbital parameters
+  // Orbital parameters - JPL JOV data
   semiMajorAxis: 421_700, // km from Jupiter
   eccentricity: 0.0041,
   orbitalPeriod: 1.769, // Earth days
-  inclination: 0.05, // degrees (very low)
-  longitudeOfAscendingNode: 0, // degrees
-  argumentOfPeriapsis: 0, // degrees
-  meanAnomalyAtEpoch: 0, // degrees
+  inclination: 2.21, // degrees (to Laplace plane)
+  longitudeOfAscendingNode: 43.977, // degrees
+  argumentOfPeriapsis: 84.129, // degrees
+  meanAnomalyAtEpoch: 342.021, // degrees
   
   // Rotation (tidally locked)
   rotationPeriod: 1.769, // Earth days
@@ -387,7 +395,7 @@ export const IO: Moon = {
 
 /**
  * Europa - Jupiter's ice-covered moon
- * Data source: NASA Jupiter Moons Fact Sheet
+ * Data source: JPL JOV/SAT Mean Elements (Epoch J2000)
  */
 export const EUROPA: Moon = {
   id: 'europa',
@@ -398,14 +406,14 @@ export const EUROPA: Moon = {
   mass: 4.800e22, // kg
   color: '#F5E6D3', // Icy white
   
-  // Orbital parameters
+  // Orbital parameters - JPL JOV data
   semiMajorAxis: 670_900, // km from Jupiter
   eccentricity: 0.0094,
   orbitalPeriod: 3.551, // Earth days
-  inclination: 0.47, // degrees
-  longitudeOfAscendingNode: 0, // degrees
-  argumentOfPeriapsis: 0, // degrees
-  meanAnomalyAtEpoch: 0, // degrees
+  inclination: 1.79, // degrees (to Laplace plane)
+  longitudeOfAscendingNode: 219.106, // degrees
+  argumentOfPeriapsis: 88.970, // degrees
+  meanAnomalyAtEpoch: 171.016, // degrees
   
   // Rotation (tidally locked)
   rotationPeriod: 3.551, // Earth days
@@ -414,7 +422,7 @@ export const EUROPA: Moon = {
 
 /**
  * Ganymede - Largest moon in the solar system
- * Data source: NASA Jupiter Moons Fact Sheet
+ * Data source: JPL JOV/SAT Mean Elements (Epoch J2000)
  */
 export const GANYMEDE: Moon = {
   id: 'ganymede',
@@ -425,14 +433,14 @@ export const GANYMEDE: Moon = {
   mass: 1.482e23, // kg
   color: '#A89E91', // Dark brown-gray
   
-  // Orbital parameters
+  // Orbital parameters - JPL JOV data
   semiMajorAxis: 1_070_400, // km from Jupiter
   eccentricity: 0.0013,
   orbitalPeriod: 7.155, // Earth days
-  inclination: 0.20, // degrees
-  longitudeOfAscendingNode: 0, // degrees
-  argumentOfPeriapsis: 0, // degrees
-  meanAnomalyAtEpoch: 0, // degrees
+  inclination: 2.21, // degrees (to Laplace plane)
+  longitudeOfAscendingNode: 63.552, // degrees
+  argumentOfPeriapsis: 192.417, // degrees
+  meanAnomalyAtEpoch: 317.540, // degrees
   
   // Rotation (tidally locked)
   rotationPeriod: 7.155, // Earth days
@@ -441,7 +449,7 @@ export const GANYMEDE: Moon = {
 
 /**
  * Callisto - Jupiter's heavily cratered moon
- * Data source: NASA Jupiter Moons Fact Sheet
+ * Data source: JPL JOV/SAT Mean Elements (Epoch J2000)
  */
 export const CALLISTO: Moon = {
   id: 'callisto',
@@ -452,14 +460,14 @@ export const CALLISTO: Moon = {
   mass: 1.076e23, // kg
   color: '#8B7355', // Dark gray-brown
   
-  // Orbital parameters
+  // Orbital parameters - JPL JOV data
   semiMajorAxis: 1_882_700, // km from Jupiter
   eccentricity: 0.0074,
   orbitalPeriod: 16.689, // Earth days
-  inclination: 0.19, // degrees
-  longitudeOfAscendingNode: 0, // degrees
-  argumentOfPeriapsis: 0, // degrees
-  meanAnomalyAtEpoch: 0, // degrees
+  inclination: 2.017, // degrees (to Laplace plane)
+  longitudeOfAscendingNode: 298.848, // degrees
+  argumentOfPeriapsis: 52.643, // degrees
+  meanAnomalyAtEpoch: 181.408, // degrees
   
   // Rotation (tidally locked)
   rotationPeriod: 16.689, // Earth days
@@ -470,7 +478,7 @@ export const CALLISTO: Moon = {
 
 /**
  * Titan - Saturn's largest moon with thick atmosphere
- * Data source: NASA Saturn Moons Fact Sheet
+ * Data source: JPL SAT Mean Elements (Epoch J2000)
  */
 export const TITAN: Moon = {
   id: 'titan',
@@ -481,14 +489,14 @@ export const TITAN: Moon = {
   mass: 1.345e23, // kg
   color: '#FFA500', // Orange (thick hazy atmosphere)
   
-  // Orbital parameters
+  // Orbital parameters - JPL SAT data
   semiMajorAxis: 1_221_870, // km from Saturn
   eccentricity: 0.0288,
   orbitalPeriod: 15.945, // Earth days
-  inclination: 0.35, // degrees
-  longitudeOfAscendingNode: 0, // degrees
-  argumentOfPeriapsis: 0, // degrees
-  meanAnomalyAtEpoch: 0, // degrees
+  inclination: 0.28, // degrees (to Laplace plane)
+  longitudeOfAscendingNode: 28.06, // degrees
+  argumentOfPeriapsis: 180.532, // degrees
+  meanAnomalyAtEpoch: 163.244, // degrees
   
   // Rotation (tidally locked)
   rotationPeriod: 15.945, // Earth days
@@ -497,7 +505,7 @@ export const TITAN: Moon = {
 
 /**
  * Enceladus - Saturn's icy moon with water geysers
- * Data source: NASA Saturn Moons Fact Sheet
+ * Data source: JPL SAT Mean Elements (Epoch J2000)
  */
 export const ENCELADUS: Moon = {
   id: 'enceladus',
@@ -508,14 +516,14 @@ export const ENCELADUS: Moon = {
   mass: 1.080e20, // kg
   color: '#F0F8FF', // Icy white (very bright surface)
   
-  // Orbital parameters
+  // Orbital parameters - JPL SAT data
   semiMajorAxis: 238_020, // km from Saturn
   eccentricity: 0.0047,
   orbitalPeriod: 1.370, // Earth days
-  inclination: 0.02, // degrees
-  longitudeOfAscendingNode: 0, // degrees
-  argumentOfPeriapsis: 0, // degrees
-  meanAnomalyAtEpoch: 0, // degrees
+  inclination: 0.00, // degrees (to Laplace plane)
+  longitudeOfAscendingNode: 169.5, // degrees
+  argumentOfPeriapsis: 178.2, // degrees
+  meanAnomalyAtEpoch: 320.1, // degrees
   
   // Rotation (tidally locked)
   rotationPeriod: 1.370, // Earth days
@@ -524,7 +532,7 @@ export const ENCELADUS: Moon = {
 
 /**
  * Mimas - Saturn's "Death Star" moon
- * Data source: NASA Saturn Moons Fact Sheet
+ * Data source: JPL SAT Mean Elements (Epoch J2000)
  */
 export const MIMAS: Moon = {
   id: 'mimas',
@@ -535,14 +543,14 @@ export const MIMAS: Moon = {
   mass: 3.750e19, // kg
   color: '#D3D3D3', // Light gray
   
-  // Orbital parameters
+  // Orbital parameters - JPL SAT data
   semiMajorAxis: 185_520, // km from Saturn
   eccentricity: 0.0196,
   orbitalPeriod: 0.942, // Earth days
-  inclination: 1.57, // degrees
-  longitudeOfAscendingNode: 0, // degrees
-  argumentOfPeriapsis: 0, // degrees
-  meanAnomalyAtEpoch: 0, // degrees
+  inclination: 1.53, // degrees (to Laplace plane)
+  longitudeOfAscendingNode: 139.8, // degrees
+  argumentOfPeriapsis: 334.2, // degrees
+  meanAnomalyAtEpoch: 57.1, // degrees
   
   // Rotation (tidally locked)
   rotationPeriod: 0.942, // Earth days
@@ -553,7 +561,7 @@ export const MIMAS: Moon = {
 
 /**
  * Titania - Uranus' largest moon
- * Data source: NASA Uranus Moons Fact Sheet
+ * Data source: JPL URA Mean Elements (Epoch J2000)
  */
 export const TITANIA: Moon = {
   id: 'titania',
@@ -564,14 +572,14 @@ export const TITANIA: Moon = {
   mass: 3.526e21, // kg
   color: '#C0C0C0', // Gray
   
-  // Orbital parameters
+  // Orbital parameters - JPL URA data
   semiMajorAxis: 435_910, // km from Uranus
   eccentricity: 0.0011,
   orbitalPeriod: 8.706, // Earth days
-  inclination: 0.34, // degrees
-  longitudeOfAscendingNode: 0, // degrees
-  argumentOfPeriapsis: 0, // degrees
-  meanAnomalyAtEpoch: 0, // degrees
+  inclination: 0.08, // degrees (to Laplace plane)
+  longitudeOfAscendingNode: 167.7, // degrees
+  argumentOfPeriapsis: 96.3, // degrees
+  meanAnomalyAtEpoch: 24.614, // degrees
   
   // Rotation (tidally locked)
   rotationPeriod: 8.706, // Earth days
@@ -580,7 +588,7 @@ export const TITANIA: Moon = {
 
 /**
  * Oberon - Uranus' second-largest moon
- * Data source: NASA Uranus Moons Fact Sheet
+ * Data source: JPL URA Mean Elements (Epoch J2000)
  */
 export const OBERON: Moon = {
   id: 'oberon',
@@ -591,14 +599,14 @@ export const OBERON: Moon = {
   mass: 3.014e21, // kg
   color: '#A9A9A9', // Dark gray
   
-  // Orbital parameters
+  // Orbital parameters - JPL URA data
   semiMajorAxis: 583_520, // km from Uranus
   eccentricity: 0.0014,
   orbitalPeriod: 13.463, // Earth days
-  inclination: 0.07, // degrees
-  longitudeOfAscendingNode: 0, // degrees
-  argumentOfPeriapsis: 0, // degrees
-  meanAnomalyAtEpoch: 0, // degrees
+  inclination: 0.07, // degrees (to Laplace plane)
+  longitudeOfAscendingNode: 104.4, // degrees
+  argumentOfPeriapsis: 283.1, // degrees
+  meanAnomalyAtEpoch: 283.088, // degrees
   
   // Rotation (tidally locked)
   rotationPeriod: 13.463, // Earth days
@@ -607,7 +615,7 @@ export const OBERON: Moon = {
 
 /**
  * Miranda - Uranus' bizarre patchwork moon
- * Data source: NASA Uranus Moons Fact Sheet
+ * Data source: JPL URA Mean Elements (Epoch J2000)
  */
 export const MIRANDA: Moon = {
   id: 'miranda',
@@ -618,14 +626,14 @@ export const MIRANDA: Moon = {
   mass: 6.590e19, // kg
   color: '#DCDCDC', // Light gray
   
-  // Orbital parameters
+  // Orbital parameters - JPL URA data
   semiMajorAxis: 129_390, // km from Uranus
   eccentricity: 0.0013,
   orbitalPeriod: 1.413, // Earth days
-  inclination: 4.23, // degrees (relatively high)
-  longitudeOfAscendingNode: 0, // degrees
-  argumentOfPeriapsis: 0, // degrees
-  meanAnomalyAtEpoch: 0, // degrees
+  inclination: 4.34, // degrees (to Laplace plane - relatively high)
+  longitudeOfAscendingNode: 326.438, // degrees
+  argumentOfPeriapsis: 68.312, // degrees
+  meanAnomalyAtEpoch: 311.330, // degrees
   
   // Rotation (tidally locked)
   rotationPeriod: 1.413, // Earth days
@@ -636,7 +644,7 @@ export const MIRANDA: Moon = {
 
 /**
  * Triton - Neptune's largest moon with retrograde orbit
- * Data source: NASA Neptune Moons Fact Sheet
+ * Data source: JPL NEP Mean Elements (Epoch J2000)
  */
 export const TRITON: Moon = {
   id: 'triton',
@@ -647,14 +655,14 @@ export const TRITON: Moon = {
   mass: 2.140e22, // kg
   color: '#FFB6C1', // Pinkish (nitrogen ice)
   
-  // Orbital parameters (RETROGRADE!)
+  // Orbital parameters (RETROGRADE!) - JPL NEP data
   semiMajorAxis: 354_759, // km from Neptune
   eccentricity: 0.000016, // Nearly circular
   orbitalPeriod: 5.877, // Earth days
-  inclination: 156.83, // degrees (retrograde orbit!)
-  longitudeOfAscendingNode: 0, // degrees
-  argumentOfPeriapsis: 0, // degrees
-  meanAnomalyAtEpoch: 0, // degrees
+  inclination: 156.84, // degrees (to Laplace plane - retrograde orbit!)
+  longitudeOfAscendingNode: 197.19, // degrees
+  argumentOfPeriapsis: 220.353, // degrees
+  meanAnomalyAtEpoch: 359.341, // degrees
   
   // Rotation (tidally locked)
   rotationPeriod: 5.877, // Earth days

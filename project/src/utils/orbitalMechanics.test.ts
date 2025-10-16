@@ -198,20 +198,20 @@ describe('calculateOrbitalPosition', () => {
     expect(pos2.z).toBeCloseTo(pos1.z, 1);
   });
 
-  it('should stay in xy-plane for zero inclination', () => {
+  it('should stay in xz-plane for zero inclination (horizontal orbital plane)', () => {
     const pos = calculateOrbitalPosition(earthParams, 100);
-    // z should be very close to 0 for zero inclination
-    expect(Math.abs(pos.z)).toBeLessThan(1);
+    // y should be very close to 0 for zero inclination (orbits around Y-axis)
+    expect(Math.abs(pos.y)).toBeLessThan(1);
   });
 
-  it('should have non-zero z for inclined orbit', () => {
+  it('should have non-zero y for inclined orbit', () => {
     const inclinedParams: OrbitalParams = {
       ...earthParams,
       inclination: 30, // 30 degrees
     };
     const pos = calculateOrbitalPosition(inclinedParams, earthParams.orbitalPeriod / 4);
-    // At quarter orbit, should have some z component
-    expect(Math.abs(pos.z)).toBeGreaterThan(0);
+    // At quarter orbit, should have some y component (vertical displacement)
+    expect(Math.abs(pos.y)).toBeGreaterThan(0);
   });
 
   it('should produce different positions at different times', () => {
