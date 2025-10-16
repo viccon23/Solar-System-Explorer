@@ -525,8 +525,8 @@ describe('generateMoonOrbitPath', () => {
     const maxDist = Math.max(...distances);
     
     // Moon orbit should be visible but much smaller than planet orbits
-    // With MOON_DISTANCE_SCALE = 0.0001, Luna's 384,400 km → ~38.4 units
-    expect(maxDist).toBeGreaterThan(20); // Should be visible
-    expect(maxDist).toBeLessThan(100); // Should be smaller than planet orbits
+    // With MOON_DISTANCE_SCALE = 0.000027, Luna's 384,400 km → ~10.4 units
+    expect(maxDist).toBeGreaterThan(5); // Should be visible
+    expect(maxDist).toBeLessThan(20); // Should be smaller than planet orbits
   });
 });

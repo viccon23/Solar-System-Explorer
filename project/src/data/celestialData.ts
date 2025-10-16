@@ -4,7 +4,7 @@
  * All data is scientifically accurate but scaled for visualization
  */
 
-import type { Star, Planet, Moon } from '../types';
+import type { Star, Planet, Moon, Asteroid } from '../types';
 
 // === The Sun ===
 
@@ -310,7 +310,7 @@ export const PHOBOS: Moon = {
   name: 'Phobos',
   type: 'moon',
   parentBodyId: 'mars',
-  radius: 100, // km (scaled up from 11.27 km for visibility - ~7x larger)
+  radius: 130, // km (scaled up from 11.27 km for visibility - ~7x larger)
   mass: 1.066e16, // kg
   color: '#8C7853', // Gray-brown (rocky)
   
@@ -338,7 +338,7 @@ export const DEIMOS: Moon = {
   name: 'Deimos',
   type: 'moon',
   parentBodyId: 'mars',
-  radius: 80, // km (scaled up from 6.2 km for visibility - ~8x larger)
+  radius: 100, // km (scaled up from 6.2 km for visibility - ~8x larger)
   mass: 1.476e15, // kg
   color: '#A89E91', // Light brown
   
@@ -661,6 +661,139 @@ export const TRITON: Moon = {
   axialTilt: 0, // degrees
 };
 
+// === Named Asteroids ===
+
+/**
+ * Ceres - the largest asteroid and only dwarf planet in the asteroid belt
+ * Data source: NASA Ceres Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/dwarfplanetfact.html)
+ */
+export const CERES: Asteroid = {
+  id: 'ceres',
+  name: 'Ceres',
+  type: 'asteroid', // Technically 'dwarf-planet' but classified as asteroid for rendering
+  radius: 473, // km (mean radius)
+  mass: 9.38e20, // kg
+  color: '#B8A896', // Light gray-brown (rocky surface)
+  
+  // Orbital parameters
+  semiMajorAxis: 2.77, // AU
+  eccentricity: 0.0758,
+  orbitalPeriod: 1682, // Earth days (4.6 years)
+  inclination: 10.59, // degrees
+  longitudeOfAscendingNode: 80.3, // degrees
+  argumentOfPeriapsis: 73.6, // degrees
+  meanAnomalyAtEpoch: 95.99, // degrees at J2000
+  
+  // Rotation
+  rotationPeriod: 0.378, // Earth days (9.07 hours)
+  axialTilt: 4, // degrees
+};
+
+/**
+ * Vesta - the second-largest asteroid with a differentiated interior
+ * Data source: NASA Vesta Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html)
+ */
+export const VESTA: Asteroid = {
+  id: 'vesta',
+  name: 'Vesta',
+  type: 'asteroid',
+  radius: 262.7, // km (mean radius)
+  mass: 2.59e20, // kg
+  color: '#A8A8A8', // Medium gray (basaltic crust)
+  
+  // Orbital parameters
+  semiMajorAxis: 2.36, // AU
+  eccentricity: 0.0887,
+  orbitalPeriod: 1325, // Earth days (3.63 years)
+  inclination: 7.14, // degrees
+  longitudeOfAscendingNode: 103.8, // degrees
+  argumentOfPeriapsis: 151.2, // degrees
+  meanAnomalyAtEpoch: 205.8, // degrees at J2000
+  
+  // Rotation
+  rotationPeriod: 0.222, // Earth days (5.34 hours)
+  axialTilt: 29, // degrees
+};
+
+/**
+ * Pallas - third-largest asteroid with unusual high inclination orbit
+ * Data source: NASA Small Body Database (https://ssd.jpl.nasa.gov/sbdb.cgi)
+ */
+export const PALLAS: Asteroid = {
+  id: 'pallas',
+  name: 'Pallas',
+  type: 'asteroid',
+  radius: 256, // km (mean radius)
+  mass: 2.04e20, // kg
+  color: '#8C8C8C', // Dark gray (carbonaceous)
+  
+  // Orbital parameters
+  semiMajorAxis: 2.77, // AU
+  eccentricity: 0.231,
+  orbitalPeriod: 1686, // Earth days (4.62 years)
+  inclination: 34.8, // degrees (unusually high!)
+  longitudeOfAscendingNode: 173.1, // degrees
+  argumentOfPeriapsis: 310.0, // degrees
+  meanAnomalyAtEpoch: 78.2, // degrees at J2000
+  
+  // Rotation
+  rotationPeriod: 0.326, // Earth days (7.8 hours)
+  axialTilt: 84, // degrees (nearly on its side, like Uranus)
+};
+
+/**
+ * Hygiea - fourth-largest asteroid, nearly spherical
+ * Data source: NASA Small Body Database
+ */
+export const HYGIEA: Asteroid = {
+  id: 'hygiea',
+  name: 'Hygiea',
+  type: 'asteroid',
+  radius: 217, // km (mean radius)
+  mass: 8.67e19, // kg
+  color: '#6E6E6E', // Charcoal gray (carbonaceous C-type)
+  
+  // Orbital parameters
+  semiMajorAxis: 3.14, // AU
+  eccentricity: 0.117,
+  orbitalPeriod: 2029, // Earth days (5.56 years)
+  inclination: 3.84, // degrees
+  longitudeOfAscendingNode: 283.2, // degrees
+  argumentOfPeriapsis: 312.4, // degrees
+  meanAnomalyAtEpoch: 198.7, // degrees at J2000
+  
+  // Rotation
+  rotationPeriod: 1.151, // Earth days (27.6 hours)
+  axialTilt: 0, // degrees (unknown, assumed minimal)
+};
+
+/**
+ * Eros - near-Earth asteroid, first asteroid orbited by spacecraft (NEAR Shoemaker)
+ * Data source: NASA Eros Fact Sheet
+ * Note: Not in main belt, included for educational comparison
+ */
+export const EROS: Asteroid = {
+  id: 'eros',
+  name: 'Eros',
+  type: 'asteroid',
+  radius: 8.4, // km (mean radius, highly irregular shape)
+  mass: 6.69e15, // kg
+  color: '#D4AF37', // Golden (distinctive for visibility)
+  
+  // Orbital parameters (crosses Mars orbit!)
+  semiMajorAxis: 1.458, // AU (closer than main belt)
+  eccentricity: 0.223, // High eccentricity
+  orbitalPeriod: 643, // Earth days (1.76 years)
+  inclination: 10.83, // degrees
+  longitudeOfAscendingNode: 304.3, // degrees
+  argumentOfPeriapsis: 178.7, // degrees
+  meanAnomalyAtEpoch: 320.1, // degrees at J2000
+  
+  // Rotation (tumbling)
+  rotationPeriod: 0.219, // Earth days (5.27 hours)
+  axialTilt: 89, // degrees (chaotic tumbling rotation)
+};
+
 // === Aggregated Exports ===
 
 /**
@@ -680,6 +813,13 @@ export const GAS_GIANTS: Planet[] = [JUPITER, SATURN, URANUS, NEPTUNE];
  * Ordered by distance from the Sun
  */
 export const ALL_PLANETS: Planet[] = [...INNER_PLANETS, ...GAS_GIANTS];
+
+/**
+ * Array of named asteroids with accurate orbital data
+ * These are famous asteroids that will be rendered individually (not instanced)
+ * Ordered by size (largest first)
+ */
+export const NAMED_ASTEROIDS: Asteroid[] = [CERES, VESTA, PALLAS, HYGIEA, EROS];
 
 /**
  * Object containing all celestial bodies for easy lookup
@@ -744,11 +884,15 @@ export function getMoonsByPlanet(planetId: string): Moon[] {
  * @param id - The ID of the celestial body
  * @returns The celestial body, or undefined if not found
  */
-export function getCelestialBody(id: string): Star | Planet | Moon | undefined {
+export function getCelestialBody(id: string): Star | Planet | Moon | Asteroid | undefined {
   // Check main bodies
   const mainBody = Object.values(CELESTIAL_BODIES).find(body => body.id === id);
   if (mainBody) return mainBody;
   
   // Check moons
-  return ALL_MOONS.find(moon => moon.id === id);
+  const moon = ALL_MOONS.find(m => m.id === id);
+  if (moon) return moon;
+  
+  // Check asteroids
+  return NAMED_ASTEROIDS.find(a => a.id === id);
 }

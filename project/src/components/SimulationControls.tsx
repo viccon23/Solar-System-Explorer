@@ -4,14 +4,15 @@
  */
 
 import React, { type ChangeEvent } from 'react';
-import { useAppStore, useIsPaused, useTimeScale, useShowOrbits } from '../store/useAppStore';
+import { useAppStore, useIsPaused, useTimeScale, useShowOrbits, useShowAsteroids } from '../store/useAppStore';
 import styles from './SimulationControls.module.css';
 
 export const SimulationControls: React.FC = () => {
   const isPaused = useIsPaused();
   const timeScale = useTimeScale();
   const showOrbits = useShowOrbits();
-  const { togglePause, setTimeScale, toggleShowOrbits } = useAppStore();
+  const showAsteroids = useShowAsteroids();
+  const { togglePause, setTimeScale, toggleShowOrbits, toggleShowAsteroids } = useAppStore();
   
   // Convert timeScale to logarithmic slider value
   const sliderValue = Math.log10(timeScale);
@@ -63,6 +64,16 @@ export const SimulationControls: React.FC = () => {
         title={`${showOrbits ? 'Hide' : 'Show'} orbits`}
       >
         Orbits: {showOrbits ? 'ON' : 'OFF'}
+      </button>
+      
+      {/* Asteroid Belt Toggle (10,000 asteroids) */}
+      <button
+        onClick={toggleShowAsteroids}
+        className={styles.controlButton}
+        aria-label="Toggle asteroid belt"
+        title={`${showAsteroids ? 'Hide' : 'Show'} asteroid belt (10,000 asteroids)`}
+      >
+        Asteroids: {showAsteroids ? 'ON' : 'OFF'}
       </button>
     </div>
   );

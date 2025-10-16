@@ -1,6 +1,6 @@
 /**
  * SolarSystemScene - Main 3D scene component
- * Renders the Sun, all 8 planets, 15 moons, rings, and orbit paths within a Three.js canvas
+ * Renders the Sun, all 8 planets, 15 moons, rings, asteroid belt, and orbit paths
  */
 
 import React from 'react';
@@ -10,11 +10,17 @@ import { Planet } from './Planet';
 import { Moon } from './Moon';
 import { OrbitPath } from './OrbitPath';
 import { MoonOrbitPath } from './MoonOrbitPath';
+import { AsteroidBelt } from './AsteroidBelt';
+import { NamedAsteroid } from './NamedAsteroid';
 import { FlyControls } from '../components/FlyControls';
-import { SUN, ALL_PLANETS, ALL_MOONS } from '../data/celestialData';
+import { SUN, ALL_PLANETS, ALL_MOONS, NAMED_ASTEROIDS } from '../data/celestialData';
 import { CAMERA_BOUNDS } from '../utils/constants';
+import { useShowAsteroids } from '../store/useAppStore';
 
 export const SolarSystemScene: React.FC = () => {
+  // Get asteroid belt state
+  const showAsteroids = useShowAsteroids();
+  
   return (
     <Canvas
       camera={{
@@ -62,6 +68,16 @@ export const SolarSystemScene: React.FC = () => {
           {/* Moon */}
           <Moon moon={moon} />
         </React.Fragment>
+      ))}
+      
+      {/* Asteroid Belt (procedural, instanced rendering) - 10,000 asteroids */}
+      {showAsteroids && (
+        <AsteroidBelt count={10000} visible={true} />
+      )}
+      
+      {/* Named Asteroids (Ceres, Vesta, Pallas, Hygiea, Eros) */}
+      {showAsteroids && NAMED_ASTEROIDS.map((asteroid) => (
+        <NamedAsteroid key={asteroid.id} asteroid={asteroid} />
       ))}
     </Canvas>
   );
