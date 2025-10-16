@@ -1,12 +1,12 @@
 # Feature-3.5: Task Plan
 
-**Feature:** Solar System Refinements & Code Cleanup  
+**Feature:** Solar System Refinements  
 **Status:** Planning  
 **Created:** October 16, 2025
 
 ## Overview
 
-This feature focuses on polish and refinement rather than new functionality. It includes visual improvements (orbital plane rotation, planet labels), consistency improvements (label positioning), and technical debt reduction (code cleanup).
+This feature focuses on visual improvements and UX refinements for the 3D solar system, including orbital plane rotation for better visual clarity and adding persistent planet labels for easier identification.
 
 ## Task Structure
 
@@ -76,76 +76,21 @@ Remove the conditional hover tooltip from planets while preserving hover state t
 
 ---
 
-## Phase 3: Code Quality & Cleanup
-
-### Task 5: Comprehensive Code Cleanup
-**Priority:** Medium  
-**Dependencies:** Tasks 1-4 (cleanup after feature changes)  
-**Estimated Complexity:** Medium  
-
-Systematically review and clean all source files to remove unused imports, commented code, unused variables, and redundant logic.
-
-**Files:**
-- All `.ts` and `.tsx` files in `src/`
-
-**Details:** See `tasks/task-5-code-cleanup.md`
-
----
-
-## Phase 4: Documentation Updates
-
-### Task 6: Update Templates Based on Learnings
-**Priority:** Low  
-**Dependencies:** Task 5  
-**Estimated Complexity:** Low  
-
-Update PRD and task templates based on lessons learned from Features 1-3.5.
-
-**Files:**
-- `templates/PRD_template.md`
-- `templates/task_template.md`
-
-**Details:** See `tasks/task-6-template-updates.md`
-
----
-
-### Task 7: Update Command Workflows
-**Priority:** Low  
-**Dependencies:** Task 5  
-**Estimated Complexity:** Low  
-
-Refine command workflows (design, plan, implement, validate, iterate) based on practical experience.
-
-**Files:**
-- `commands/design.md`
-- `commands/plan.md`
-- `commands/implement.md`
-- `commands/validate.md`
-- `commands/iterate.md`
-
-**Details:** See `tasks/task-7-command-updates.md`
-
----
-
 ## User Verification Points
 
 1. **After Task 1:** Verify orbital plane appears horizontal and intuitive
 2. **After Tasks 2-4:** Verify all planet labels display correctly and consistently
-3. **After Task 5:** Verify no functionality broken, code is cleaner
-4. **Final Review:** Complete visual and functional verification
+3. **Final Review:** Complete visual and functional verification
 
 ---
 
 ## Task Dependency Graph
 
 ```
-Task 1 (Orbital Plane) ─────────────┐
-                                    ├──> Task 5 (Code Cleanup)
-Task 2 (Planet Labels) ──┬──> Task 3 (Standardization) ─┘
-                         └──> Task 4 (Disable Hover) ────┘
-                         
-Task 5 (Code Cleanup) ──┬──> Task 6 (Templates)
-                        └──> Task 7 (Commands)
+Task 1 (Orbital Plane) ──── Independent
+
+Task 2 (Planet Labels) ──┬──> Task 3 (Standardization)
+                         └──> Task 4 (Disable Hover)
 ```
 
 ---
@@ -156,20 +101,14 @@ Task 5 (Code Cleanup) ──┬──> Task 6 (Templates)
 2. Task 2 (Planet Labels) - Independent, builds on existing pattern
 3. Task 3 (Label Standardization) - Requires Task 2 complete
 4. Task 4 (Disable Hover) - Quick, requires Task 2 complete
-5. **User Verification Point 1** - Visual check
-6. Task 5 (Code Cleanup) - After all feature changes
-7. **User Verification Point 2** - Functionality check
-8. Task 6 (Templates) - Documentation
-9. Task 7 (Commands) - Documentation
-10. **Final Verification** - Complete review
+5. **User Verification Point** - Visual and functionality check
+6. **Final Verification** - Complete review
 
 ---
 
 ## Notes
 
-- Tasks 1-4 are feature implementation (visual changes)
-- Task 5 is technical debt reduction
-- Tasks 6-7 are process improvements
-- This is a refinement feature, not adding new functionality
+- All tasks focus on visual refinements and UX improvements
+- No new astronomical features being added
 - Visual testing is primary validation method
-- Code cleanup happens after feature changes to avoid merge conflicts
+- Feature is lightweight - polish and consistency improvements only

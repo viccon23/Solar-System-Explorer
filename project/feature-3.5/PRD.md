@@ -13,15 +13,15 @@
     *   Add persistent text labels to all major planets (Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune)
     *   Standardize label positioning for all named celestial bodies (asteroids, dwarf planets) to match the "Eros" positioning style
     *   Disable tooltip/hover label pop-ups on planets while preserving the underlying hover detection mechanism for future use
-    *   Comprehensive code cleanup across all files to remove redundant code, unused imports, commented code, and unnecessary files
-    *   Update templates and command documentation based on learnings from Features 1-3
 
 *   **1.5. Out of Scope:**
     *   Adding new celestial bodies or astronomical features
     *   Changing the time system or simulation mechanics
     *   UI/UX changes beyond label presentation
-    *   Performance optimizations beyond removing redundant code
+    *   Performance optimizations
     *   Adding labels to procedurally generated asteroids (belt asteroids remain unlabeled)
+    *   Code cleanup or refactoring
+    *   Documentation updates
 
 **2. User Stories**
 
@@ -57,24 +57,13 @@
     *   Keep the `onPointerOver` and `onPointerOut` event handlers in place for future functionality
     *   The `setSelectedBody` click functionality must remain unchanged
 
-*   **3.5. Code Cleanup:**
-    *   Remove all commented-out code blocks
-    *   Remove unused imports from all files
-    *   Remove unused variables and functions
-    *   Delete any unused component files or utility files
-    *   Consolidate duplicate code where appropriate
-    *   Ensure all files follow consistent formatting and coding style
-    *   Remove any console.log statements used for debugging (except intentional user-facing logs)
-
 **4. Non-Functional Requirements**
 
-*   **4.1. Performance:** The orbital plane rotation should not impact frame rate. Code cleanup should maintain or improve current performance (60 FPS target).
+*   **4.1. Performance:** The orbital plane rotation should not impact frame rate (60 FPS target).
 
-*   **4.2. Maintainability:** Code cleanup should result in a more maintainable codebase with clearer structure and less technical debt.
+*   **4.2. Compatibility:** All changes must work seamlessly with existing features (moons, rings, asteroid belt, camera controls, UI controls).
 
-*   **4.3. Compatibility:** All changes must work seamlessly with existing features (moons, rings, asteroid belt, camera controls, UI controls).
-
-*   **4.4. Visual Consistency:** All labels should use consistent styling and positioning logic across different celestial body types.
+*   **4.3. Visual Consistency:** All labels should use consistent styling and positioning logic across different celestial body types.
 
 **5. User Interface and User Experience (UI/UX)**
 
@@ -103,12 +92,7 @@
 
 *   **6.2. Label Visibility:** All 8 planet labels render correctly and update position smoothly at 60 FPS.
 
-*   **6.3. Code Quality:** 
-    *   Zero unused imports (validated by TypeScript compiler)
-    *   Zero commented-out code blocks
-    *   No console warnings about unused variables
-
-*   **6.4. Consistency:** All named celestial body labels (planets + named asteroids) use identical positioning logic.
+*   **6.3. Consistency:** All named celestial body labels (planets + named asteroids) use identical positioning logic.
 
 **7. Acceptance Criteria**
 
@@ -122,11 +106,7 @@
 
 *   **7.5. Click Preserved:** Given a planet is rendered, when the user clicks it, then it should still be selected (logged and stored in app state).
 
-*   **7.6. Code Cleanliness:** Given the TypeScript compiler runs, when checking all source files, then there should be zero errors about unused imports or variables.
-
-*   **7.7. No Commented Code:** Given a manual review of all `.ts` and `.tsx` files, when searching for comment blocks, then there should be no commented-out code (only documentation comments).
-
-*   **7.8. Performance Maintained:** Given the application is running, when measuring FPS during normal operation, then it should maintain 60 FPS or the same performance as before the changes.
+*   **7.6. Performance Maintained:** Given the application is running, when measuring FPS during normal operation, then it should maintain 60 FPS or the same performance as before the changes.
 
 **8. Technical Decisions**
 
@@ -154,11 +134,7 @@
 *   **8.5. Files to Modify:**
     *   `src/utils/orbitalMechanics.ts` - Coordinate transformation
     *   `src/features/Planet.tsx` - Add persistent labels, remove hover label
-    *   `src/features/NamedAsteroid.tsx` - Standardize label positioning
-    *   All source files - Cleanup pass
-    *   `templates/PRD_template.md` - Updates based on learnings
-    *   `templates/task_template.md` - Updates based on learnings
-    *   `commands/*.md` - Updates based on learnings
+    *   `src/features/NamedAsteroid.tsx` - Verify label positioning consistency
 
 ---
 
