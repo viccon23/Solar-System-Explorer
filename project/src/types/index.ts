@@ -76,8 +76,8 @@ export interface Asteroid extends OrbitalBody {
  * Contains only essential orbital parameters to minimize memory usage
  */
 export interface ProceduralAsteroid {
-  semiMajorAxis: number; // in AU (1.8 - 2.8 for main belt, between Mars and Jupiter)
-  eccentricity: number; // 0.0 - 0.15 (mostly low eccentricity)
+  semiMajorAxis: number; // in AU (2.2 - 3.2 for main belt)
+  eccentricity: number; // 0.0 - 0.3 (mostly low eccentricity)
   inclination: number; // in degrees (0 - 20, mostly < 10)
   longitudeOfAscendingNode: number; // in degrees (0 - 360)
   argumentOfPeriapsis: number; // in degrees (0 - 360)
@@ -123,6 +123,15 @@ export interface Vector3 {
 // === Application State Types ===
 
 /**
+ * Camera animation state for interactive selection (Feature-4)
+ */
+export enum CameraAnimationState {
+  FREE = 'free',           // User has free camera control
+  FLYING = 'flying',       // Camera is animating to target
+  LOCKED = 'locked',       // Camera is locked on selected object
+}
+
+/**
  * Camera state for 3D scene
  */
 export interface CameraState {
@@ -140,6 +149,11 @@ export interface AppState {
   timeScale: number; // simulation speed multiplier
   showOrbits: boolean;
   showLabels: boolean;
-  showAsteroids: boolean; // show/hide asteroid belt (10,000 asteroids)
+  showAsteroids: boolean; // show/hide asteroid belt
+  asteroidDensity: 'sparse' | 'normal' | 'dense'; // asteroid count (500/2000/5000)
   cameraState: CameraState;
+  
+  // Feature-4: Interactive selection and camera animation
+  cameraAnimationState: CameraAnimationState;
+  cameraTarget: Vector3 | null;
 }

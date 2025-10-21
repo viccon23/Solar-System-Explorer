@@ -107,6 +107,7 @@ export const Moon: React.FC<MoonProps> = React.memo(({ moon, scale = 1 }) => {
         onClick={handleClick}
         onPointerOver={() => setHovered(true)}
         onPointerOut={() => setHovered(false)}
+        userData={{ celestialId: moon.id }}
       >
         <sphereGeometry args={[scaledRadius, 16, 16]} /> {/* Less detail than planets */}
         <meshStandardMaterial

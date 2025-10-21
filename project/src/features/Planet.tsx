@@ -63,6 +63,7 @@ export const Planet: React.FC<PlanetProps> = React.memo(({ planet, scale = 1 }) 
         onClick={handleClick}
         onPointerOver={() => setHovered(true)}
         onPointerOut={() => setHovered(false)}
+        userData={{ celestialId: planet.id }}
       >
         <sphereGeometry args={[scaledRadius, 32, 32]} />
         <meshStandardMaterial

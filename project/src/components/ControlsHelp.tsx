@@ -45,14 +45,14 @@ export const ControlsHelp: React.FC = () => {
         <div className={styles.section}>
           <strong>Camera:</strong>
           <ul>
-            <li>Click and drag mouse to look around</li>
+            <li><strong>Hold right-click</strong> and drag to look around</li>
           </ul>
         </div>
         <div className={styles.section}>
           <strong>Interaction:</strong>
           <ul>
-            <li>Hover over planets to see names</li>
-            <li>Click planets to select them</li>
+            <li>Hover over celestial bodies to see names</li>
+            <li><strong>Left-click</strong> on objects to select them</li>
           </ul>
         </div>
       </div>

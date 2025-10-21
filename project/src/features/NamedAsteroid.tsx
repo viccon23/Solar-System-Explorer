@@ -85,8 +85,6 @@ export const NamedAsteroid: React.FC<NamedAsteroidProps> = React.memo(({ asteroi
   });
 
   // Update label position every frame to follow the asteroid
-  // Standard label positioning: scaledRadius + 2 units above center
-  // This keeps labels close but prevents overlap with geometry
   useFrame(() => {
     if (meshRef.current) {
       setLabelPosition([
@@ -111,6 +109,7 @@ export const NamedAsteroid: React.FC<NamedAsteroidProps> = React.memo(({ asteroi
         onClick={handleClick}
         onPointerOver={() => setHovered(true)}
         onPointerOut={() => setHovered(false)}
+        userData={{ celestialId: asteroid.id }}
       >
         <meshStandardMaterial
           color={asteroid.color}
