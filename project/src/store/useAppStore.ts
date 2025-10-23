@@ -5,7 +5,7 @@
 
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
-import type { AppState, CameraState } from '../types';
+import type { AppState, CameraState, CameraAnimationState, Vector3 } from '../types';
 
 /**
  * Extended store interface with action methods
@@ -26,10 +26,17 @@ interface AppStore extends AppState {
   setShowLabels: (show: boolean) => void;
   toggleShowAsteroids: () => void;
   setShowAsteroids: (show: boolean) => void;
+  setAsteroidDensity: (density: 'sparse' | 'normal' | 'dense') => void;
   
   // Camera actions
   setCameraState: (state: Partial<CameraState>) => void;
   resetCamera: () => void;
+  
+  // Feature-4: Interactive selection and camera animation actions
+  selectBody: (id: string) => void;
+  deselectBody: () => void;
+  setCameraAnimationState: (state: CameraAnimationState) => void;
+  setCameraTarget: (target: Vector3 | null) => void;
 }
 
 /**
@@ -41,12 +48,17 @@ const initialState: AppState = {
   timeScale: 365, // 1 Earth year per real second (for visibility)
   showOrbits: true,
   showLabels: true,
-  showAsteroids: true, // Asteroids visible by default (15,000 total)
+  showAsteroids: true, // Asteroids visible by default
+  asteroidDensity: 'normal', // 2000 asteroids by default
   cameraState: {
     position: [100, 50, 100], // Start with a good overview angle
     target: [0, 0, 0], // Look at the Sun
     fov: 50,
   },
+  
+  // Feature-4: Interactive selection and camera animation
+  cameraAnimationState: 'free' as CameraAnimationState,
+  cameraTarget: null,
 };
 
 /**
@@ -73,6 +85,7 @@ export const useAppStore = create<AppStore>()(
       setShowLabels: (show) => set({ showLabels: show }),
       toggleShowAsteroids: () => set((state) => ({ showAsteroids: !state.showAsteroids })),
       setShowAsteroids: (show) => set({ showAsteroids: show }),
+      setAsteroidDensity: (density) => set({ asteroidDensity: density }),
       
       // Camera
       setCameraState: (newState) => 
@@ -80,6 +93,19 @@ export const useAppStore = create<AppStore>()(
           cameraState: { ...state.cameraState, ...newState },
         })),
       resetCamera: () => set({ cameraState: initialState.cameraState }),
+      
+      // Feature-4: Interactive selection and camera animation
+      selectBody: (id) => set({
+        selectedBody: id,
+        cameraAnimationState: 'flying' as CameraAnimationState,
+      }),
+      deselectBody: () => set({
+        selectedBody: null,
+        cameraAnimationState: 'free' as CameraAnimationState,
+        cameraTarget: null,
+      }),
+      setCameraAnimationState: (cameraAnimationState) => set({ cameraAnimationState }),
+      setCameraTarget: (cameraTarget) => set({ cameraTarget }),
     }),
     { name: 'SolarSystemStore' }
   )
@@ -118,6 +144,33 @@ export const useShowLabels = () => useAppStore((state) => state.showLabels);
 export const useShowAsteroids = () => useAppStore((state) => state.showAsteroids);
 
 /**
+ * Get the current asteroid density setting
+ */
+export const useAsteroidDensity = () => useAppStore((state) => state.asteroidDensity);
+
+/**
  * Get the current camera state
  */
 export const useCameraState = () => useAppStore((state) => state.cameraState);
+
+// === Feature-4: Interactive Selection Selector Hooks ===
+
+/**
+ * Get the selectBody action
+ */
+export const useSelectBody = () => useAppStore((state) => state.selectBody);
+
+/**
+ * Get the deselectBody action
+ */
+export const useDeselectBody = () => useAppStore((state) => state.deselectBody);
+
+/**
+ * Get the current camera animation state
+ */
+export const useCameraAnimationState = () => useAppStore((state) => state.cameraAnimationState);
+
+/**
+ * Get the current camera target
+ */
+export const useCameraTarget = () => useAppStore((state) => state.cameraTarget);

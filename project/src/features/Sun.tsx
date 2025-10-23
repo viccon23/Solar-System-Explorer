@@ -23,7 +23,7 @@ export const Sun: React.FC<SunProps> = React.memo(({ sun, scale = 1 }) => {
   return (
     <group>
       {/* Main Sun sphere with emissive material */}
-      <mesh position={[0, 0, 0]}>
+      <mesh position={[0, 0, 0]} userData={{ celestialId: 'sun' }}>
         <sphereGeometry args={[scaledRadius, 64, 64]} />
         <meshStandardMaterial
           color={sun.color}

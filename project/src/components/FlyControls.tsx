@@ -35,20 +35,23 @@ export const FlyControls: React.FC<FlyControlsProps> = ({
       keysPressed.current.delete(e.code.toLowerCase());
     };
     
-    // Mouse event handlers
+    // Mouse event handlers - "hold right-click to look" behavior
     const handleMouseDown = (e: MouseEvent) => {
-      if (e.button === 0) { // Left mouse button
+      if (e.button === 2) { // Right mouse button
+        e.preventDefault(); // Prevent context menu
         mouseDown.current = true;
-        domElement.requestPointerLock();
       }
     };
     
-    const handleMouseUp = () => {
-      mouseDown.current = false;
+    const handleMouseUp = (e: MouseEvent) => {
+      if (e.button === 2) {
+        mouseDown.current = false;
+      }
     };
     
     const handleMouseMove = (e: MouseEvent) => {
-      if (document.pointerLockElement === domElement) {
+      // Only rotate camera when right mouse button is held down
+      if (mouseDown.current) {
         const movementX = e.movementX || 0;
         const movementY = e.movementY || 0;
         
@@ -63,11 +66,9 @@ export const FlyControls: React.FC<FlyControlsProps> = ({
       }
     };
     
-    // Exit pointer lock on Escape
-    const handlePointerLockChange = () => {
-      if (document.pointerLockElement !== domElement) {
-        mouseDown.current = false;
-      }
+    // Prevent context menu on right-click
+    const handleContextMenu = (e: MouseEvent) => {
+      e.preventDefault();
     };
     
     // Add event listeners
@@ -76,7 +77,7 @@ export const FlyControls: React.FC<FlyControlsProps> = ({
     domElement.addEventListener('mousedown', handleMouseDown);
     window.addEventListener('mouseup', handleMouseUp);
     domElement.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('pointerlockchange', handlePointerLockChange);
+    domElement.addEventListener('contextmenu', handleContextMenu);
     
     // Cleanup
     return () => {
@@ -85,11 +86,7 @@ export const FlyControls: React.FC<FlyControlsProps> = ({
       domElement.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mouseup', handleMouseUp);
       domElement.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('pointerlockchange', handlePointerLockChange);
-      
-      if (document.pointerLockElement === domElement) {
-        document.exitPointerLock();
-      }
+      domElement.removeEventListener('contextmenu', handleContextMenu);
     };
   }, [camera, gl, lookSpeed]);
   
