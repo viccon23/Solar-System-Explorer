@@ -61,7 +61,7 @@ function getOptimalViewingDistance(bodyId: string, scaledRadius: number): number
     return Math.max(scaledRadius * 6, 1.5); // Closer view of moon
   }
   if (body.type === 'asteroid') {
-    return Math.max(scaledRadius * 20, 3); // Much more distance for tiny asteroids
+    return Math.max(scaledRadius * 20, 8); // Much more distance for tiny asteroids
   }
   
   return scaledRadius * 5;

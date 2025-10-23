@@ -51,12 +51,30 @@ export const InfoPanel: React.FC = () => {
     return () => document.removeEventListener('keydown', handleEscape);
   }, [selectedBodyId, deselectBody]);
 
-  // Click outside panel to close
+  // Click outside panel to close (but not on UI controls or celestial objects)
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (panelRef.current && !panelRef.current.contains(event.target as Node)) {
-        deselectBody();
+      const target = event.target as HTMLElement;
+      
+      // Don't close if clicking on the info panel itself
+      if (panelRef.current && panelRef.current.contains(target)) {
+        return;
       }
+      
+      // Don't close if clicking on UI controls (simulation controls)
+      // Check if the click is on a button, input, or any control element
+      if (target.closest('button') || target.closest('input') || target.closest('[class*="controls"]')) {
+        return;
+      }
+      
+      // Don't close if clicking on a celestial body (canvas/3D scene)
+      // The selectBody handler will manage the transition
+      if (target.tagName === 'CANVAS') {
+        return;
+      }
+      
+      // Only close if clicking on the background/empty space
+      deselectBody();
     };
 
     if (isVisible) {
